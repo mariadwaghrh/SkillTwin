@@ -1,0 +1,88 @@
+{
+ "unit_id": "bus_u3",
+ "log": [
+  {
+   "type": "action",
+   "task": "CF",
+   "name": "open_cash_flow_sheet"
+  },
+  {
+   "type": "record",
+   "task": "CF",
+   "name": "closing_balance_m1",
+   "value": 150
+  },
+  {
+   "type": "record",
+   "task": "CF",
+   "name": "closing_balance_m2",
+   "value": 220
+  },
+  {
+   "type": "record",
+   "task": "CF",
+   "name": "closing_balance_m3",
+   "value": 260
+  },
+  {
+   "type": "record",
+   "task": "CF",
+   "name": "shortfall_months",
+   "value": []
+  },
+  {
+   "type": "action",
+   "task": "CF",
+   "name": "submit_cash_flow"
+  },
+  {
+   "type": "action",
+   "task": "BE",
+   "name": "open_break_even_tool"
+  },
+  {
+   "type": "hint",
+   "task": "BE",
+   "name": "R3",
+   "value": 1
+  },
+  {
+   "type": "hint",
+   "task": "BE",
+   "name": "R3",
+   "value": 2
+  },
+  {
+   "type": "record",
+   "task": "BE",
+   "name": "break_even_units",
+   "value": 120
+  },
+  {
+   "type": "action",
+   "task": "BE",
+   "name": "submit_break_even"
+  },
+  {
+   "type": "claim",
+   "task": "BE",
+   "text": "Sales in the first month are higher than the break-even point."
+  },
+  {
+   "type": "record",
+   "task": "RISK",
+   "name": "decision",
+   "value": "raise_price"
+  },
+  {
+   "type": "action",
+   "task": "RISK",
+   "name": "choose_decision"
+  },
+  {
+   "type": "claim",
+   "task": "RISK",
+   "text": "Raise the price."
+  }
+ ]
+}

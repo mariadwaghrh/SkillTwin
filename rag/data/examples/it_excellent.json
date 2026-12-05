@@ -1,0 +1,361 @@
+{
+ "unit_id": "it_u12",
+ "log": [
+  {
+   "type": "action",
+   "task": null,
+   "name": "write_activity_plan"
+  },
+  {
+   "type": "claim",
+   "task": null,
+   "text": "Plan: start with the deleted invoices (T4) because client data is at risk, then the printer and Sara's laptop."
+  },
+  {
+   "type": "record",
+   "task": "T1",
+   "name": "issue_description",
+   "value": "User reported: ticket T1"
+  },
+  {
+   "type": "record",
+   "task": "T1",
+   "name": "severity",
+   "value": "Medium"
+  },
+  {
+   "type": "record",
+   "task": "T1",
+   "name": "priority",
+   "value": "P2"
+  },
+  {
+   "type": "action",
+   "task": "T1",
+   "name": "set_hostname"
+  },
+  {
+   "type": "action",
+   "task": "T1",
+   "name": "join_network"
+  },
+  {
+   "type": "action",
+   "task": "T1",
+   "name": "create_standard_user"
+  },
+  {
+   "type": "action",
+   "task": "T1",
+   "name": "install_antivirus"
+  },
+  {
+   "type": "record",
+   "task": "T1",
+   "name": "resolution_notes",
+   "value": "Completed all steps for T1 and tested the result."
+  },
+  {
+   "type": "action",
+   "task": "T1",
+   "name": "confirm_with_user"
+  },
+  {
+   "type": "action",
+   "task": "T1",
+   "name": "collect_user_feedback"
+  },
+  {
+   "type": "record",
+   "task": "T2",
+   "name": "issue_description",
+   "value": "User reported: ticket T2"
+  },
+  {
+   "type": "record",
+   "task": "T2",
+   "name": "severity",
+   "value": "Medium"
+  },
+  {
+   "type": "record",
+   "task": "T2",
+   "name": "priority",
+   "value": "P2"
+  },
+  {
+   "type": "action",
+   "task": "T2",
+   "name": "check_printer_power_cable"
+  },
+  {
+   "type": "action",
+   "task": "T2",
+   "name": "install_printer_driver_official"
+  },
+  {
+   "type": "action",
+   "task": "T2",
+   "name": "print_test_page"
+  },
+  {
+   "type": "record",
+   "task": "T2",
+   "name": "resolution_notes",
+   "value": "Completed all steps for T2 and tested the result."
+  },
+  {
+   "type": "action",
+   "task": "T2",
+   "name": "confirm_with_user"
+  },
+  {
+   "type": "action",
+   "task": "T2",
+   "name": "collect_user_feedback"
+  },
+  {
+   "type": "record",
+   "task": "T3",
+   "name": "issue_description",
+   "value": "User reported: ticket T3"
+  },
+  {
+   "type": "record",
+   "task": "T3",
+   "name": "severity",
+   "value": "Medium"
+  },
+  {
+   "type": "record",
+   "task": "T3",
+   "name": "priority",
+   "value": "P3"
+  },
+  {
+   "type": "action",
+   "task": "T3",
+   "name": "create_folder"
+  },
+  {
+   "type": "action",
+   "task": "T3",
+   "name": "set_permissions_accounts_group"
+  },
+  {
+   "type": "action",
+   "task": "T3",
+   "name": "test_access_as_accounts_user"
+  },
+  {
+   "type": "record",
+   "task": "T3",
+   "name": "resolution_notes",
+   "value": "Completed all steps for T3 and tested the result."
+  },
+  {
+   "type": "action",
+   "task": "T3",
+   "name": "confirm_with_user"
+  },
+  {
+   "type": "action",
+   "task": "T3",
+   "name": "collect_user_feedback"
+  },
+  {
+   "type": "record",
+   "task": "T4",
+   "name": "issue_description",
+   "value": "User reported: ticket T4"
+  },
+  {
+   "type": "record",
+   "task": "T4",
+   "name": "severity",
+   "value": "High"
+  },
+  {
+   "type": "record",
+   "task": "T4",
+   "name": "priority",
+   "value": "P1"
+  },
+  {
+   "type": "action",
+   "task": "T4",
+   "name": "check_backup_exists"
+  },
+  {
+   "type": "action",
+   "task": "T4",
+   "name": "restore_to_alternate_location"
+  },
+  {
+   "type": "action",
+   "task": "T4",
+   "name": "verify_restored_files"
+  },
+  {
+   "type": "record",
+   "task": "T4",
+   "name": "resolution_notes",
+   "value": "Completed all steps for T4 and tested the result."
+  },
+  {
+   "type": "action",
+   "task": "T4",
+   "name": "confirm_with_user"
+  },
+  {
+   "type": "action",
+   "task": "T4",
+   "name": "collect_user_feedback"
+  },
+  {
+   "type": "record",
+   "task": "T5",
+   "name": "issue_description",
+   "value": "User reported: ticket T5"
+  },
+  {
+   "type": "record",
+   "task": "T5",
+   "name": "severity",
+   "value": "Low"
+  },
+  {
+   "type": "record",
+   "task": "T5",
+   "name": "priority",
+   "value": "P3"
+  },
+  {
+   "type": "action",
+   "task": "T5",
+   "name": "verify_software_approved"
+  },
+  {
+   "type": "action",
+   "task": "T5",
+   "name": "download_from_vendor"
+  },
+  {
+   "type": "action",
+   "task": "T5",
+   "name": "install_application"
+  },
+  {
+   "type": "record",
+   "task": "T5",
+   "name": "resolution_notes",
+   "value": "Completed all steps for T5 and tested the result."
+  },
+  {
+   "type": "action",
+   "task": "T5",
+   "name": "confirm_with_user"
+  },
+  {
+   "type": "action",
+   "task": "T5",
+   "name": "collect_user_feedback"
+  },
+  {
+   "type": "record",
+   "task": "T6",
+   "name": "issue_description",
+   "value": "PC takes over two minutes to start"
+  },
+  {
+   "type": "record",
+   "task": "T6",
+   "name": "severity",
+   "value": "High"
+  },
+  {
+   "type": "record",
+   "task": "T6",
+   "name": "priority",
+   "value": "P2"
+  },
+  {
+   "type": "action",
+   "task": "T6",
+   "name": "run_performance_monitor"
+  },
+  {
+   "type": "record",
+   "task": "T6",
+   "name": "boot_time_before",
+   "value": 140
+  },
+  {
+   "type": "claim",
+   "task": "T6",
+   "text": "The computer takes more than 60 seconds to start: I measured 140 seconds, so it breaks the client requirement."
+  },
+  {
+   "type": "claim",
+   "task": "T6",
+   "text": "الجهاز بطيء لأن برامج كثيرة تشتغل عند بدء التشغيل (14 برنامج) والذاكرة كانت 95%."
+  },
+  {
+   "type": "action",
+   "task": "T6",
+   "name": "disable_startup_apps"
+  },
+  {
+   "type": "action",
+   "task": "T6",
+   "name": "apply_os_updates"
+  },
+  {
+   "type": "action",
+   "task": "T6",
+   "name": "shutdown_and_unplug"
+  },
+  {
+   "type": "action",
+   "task": "T6",
+   "name": "wear_esd_strap"
+  },
+  {
+   "type": "action",
+   "task": "T6",
+   "name": "install_ram_upgrade"
+  },
+  {
+   "type": "action",
+   "task": "T6",
+   "name": "run_performance_monitor"
+  },
+  {
+   "type": "record",
+   "task": "T6",
+   "name": "boot_time_after",
+   "value": 45
+  },
+  {
+   "type": "claim",
+   "task": "T6",
+   "text": "Disabling startup programs makes the computer start faster, and adding more RAM reduces memory usage."
+  },
+  {
+   "type": "record",
+   "task": "T6",
+   "name": "resolution_notes",
+   "value": "Boot time down from 140 s to 45 s."
+  },
+  {
+   "type": "action",
+   "task": "T6",
+   "name": "confirm_with_user"
+  },
+  {
+   "type": "action",
+   "task": "T6",
+   "name": "collect_user_feedback"
+  }
+ ]
+}

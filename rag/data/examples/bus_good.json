@@ -1,0 +1,120 @@
+{
+ "unit_id": "bus_u3",
+ "log": [
+  {
+   "type": "action",
+   "task": "CF",
+   "name": "open_cash_flow_sheet"
+  },
+  {
+   "type": "record",
+   "task": "CF",
+   "name": "closing_balance_m1",
+   "value": -50
+  },
+  {
+   "type": "record",
+   "task": "CF",
+   "name": "closing_balance_m2",
+   "value": 10
+  },
+  {
+   "type": "record",
+   "task": "CF",
+   "name": "closing_balance_m3",
+   "value": 190
+  },
+  {
+   "type": "record",
+   "task": "CF",
+   "name": "shortfall_months",
+   "value": [
+    1
+   ]
+  },
+  {
+   "type": "action",
+   "task": "CF",
+   "name": "submit_cash_flow"
+  },
+  {
+   "type": "claim",
+   "task": "CF",
+   "text": "A cash flow forecast shows whether the café will have enough cash each month, so the owner can plan for the first month when cash is low."
+  },
+  {
+   "type": "action",
+   "task": "BE",
+   "name": "open_break_even_tool"
+  },
+  {
+   "type": "record",
+   "task": "BE",
+   "name": "break_even_units",
+   "value": 200
+  },
+  {
+   "type": "action",
+   "task": "BE",
+   "name": "submit_break_even"
+  },
+  {
+   "type": "claim",
+   "task": "BE",
+   "text": "تحليل نقطة التعادل يبيّن عدد الأكواب التي يجب بيعها لتغطية كل التكاليف، وهي 200 كوب بالشهر."
+  },
+  {
+   "type": "claim",
+   "task": "BE",
+   "text": "Sales in the first month are 150 cups, which is below the break-even point of 200, so the café makes a loss in month 1."
+  },
+  {
+   "type": "action",
+   "task": "RISK",
+   "name": "open_risk_brief"
+  },
+  {
+   "type": "record",
+   "task": "RISK",
+   "name": "revised_closing_balance_m1",
+   "value": -250
+  },
+  {
+   "type": "record",
+   "task": "RISK",
+   "name": "revised_closing_balance_m2",
+   "value": 10
+  },
+  {
+   "type": "action",
+   "task": "RISK",
+   "name": "submit_revised_forecast"
+  },
+  {
+   "type": "claim",
+   "task": "RISK",
+   "text": "The late payment reduces the cash available in the first month, so the balance falls to -250 JOD."
+  },
+  {
+   "type": "record",
+   "task": "RISK",
+   "name": "decision",
+   "value": "short_term_overdraft"
+  },
+  {
+   "type": "action",
+   "task": "RISK",
+   "name": "choose_decision"
+  },
+  {
+   "type": "claim",
+   "task": "RISK",
+   "text": "I chose a short overdraft because it covers the cash shortfall in the first month. The overdraft has interest costs, so it should only be used for one month."
+  },
+  {
+   "type": "claim",
+   "task": "RISK",
+   "text": "Running out of cash in the first month is the biggest risk for the café, because it cannot pay its bills even though it becomes profitable later."
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "unit_id": "it_u12",
+ "log": [
+  {
+   "type": "claim",
+   "task": null,
+   "text": "I fixed all six tickets safely, set severity and priority on each, and optimised the PC."
+  },
+  {
+   "type": "claim",
+   "task": "T6",
+   "text": "Everything works now."
+  }
+ ]
+}

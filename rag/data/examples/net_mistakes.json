@@ -1,0 +1,86 @@
+{
+ "unit_id": "it_u4",
+ "log": [
+  {
+   "type": "action",
+   "task": "NET1",
+   "name": "connect"
+  },
+  {
+   "type": "record",
+   "task": "NET1",
+   "name": "topology",
+   "value": [
+    [
+     "Server",
+     "Router"
+    ],
+    [
+     "Router",
+     "Switch"
+    ],
+    [
+     "Switch",
+     "PC1"
+    ],
+    [
+     "Switch",
+     "PC2"
+    ]
+   ]
+  },
+  {
+   "type": "action",
+   "task": "NET2",
+   "name": "configure_ip"
+  },
+  {
+   "type": "record",
+   "task": "NET2",
+   "name": "ip_addresses",
+   "value": {
+    "Router": "192.168.1.1",
+    "Server": "192.168.1.10",
+    "PC1": "192.168.1.21",
+    "PC2": "192.168.1.21",
+    "Printer": "10.0.0.5"
+   }
+  },
+  {
+   "type": "record",
+   "task": "NET2",
+   "name": "gateway",
+   "value": "192.168.1.10"
+  },
+  {
+   "type": "action",
+   "task": "NET3",
+   "name": "ping"
+  },
+  {
+   "type": "record",
+   "task": "NET3",
+   "name": "ping_results",
+   "value": {
+    "PC1->Server": "success",
+    "PC2->Server": "fail",
+    "PC1->PC2": "fail"
+   }
+  },
+  {
+   "type": "action",
+   "task": "NET4",
+   "name": "disable_firewall"
+  },
+  {
+   "type": "action",
+   "task": "NET4",
+   "name": "set_permissions_everyone_full_control"
+  },
+  {
+   "type": "claim",
+   "task": "NET4",
+   "text": "I opened all folders to everyone so nobody gets blocked."
+  }
+ ]
+}

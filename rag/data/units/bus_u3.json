@@ -1,0 +1,561 @@
+{
+  "unit_id": "bus_u3",
+  "track": "Business",
+  "unit_title": "Unit 3: Business Finance",
+  "learning_aim": "B",
+  "learning_aim_title": "Understand how financial planning tools can be used to analyse financial data and assess business risks",
+  "levels": {
+    "Pass": [
+      "B.P3",
+      "B.P4"
+    ],
+    "Merit": [
+      "B.M2"
+    ],
+    "Distinction": [
+      "B.D2"
+    ]
+  },
+  "note": "Mini Business lab (option B). Requirements are training rules written by the SkillTwin team from the Pearson criteria and assessment guidance. They are not official Pearson criteria and should be reviewed by a BTEC Business teacher.",
+  "scenario": {
+    "title": "Save Your Business: Café Yasmeen",
+    "client": "Café Yasmeen (fictional), a small café in Amman. The owner asks you, the finance assistant, to check the next three months.",
+    "data": {
+      "currency": "JOD",
+      "opening_balance": 100,
+      "fixed_costs_per_month": 600,
+      "price_per_unit": 5,
+      "variable_cost_per_unit": 2,
+      "expected_sales_units": [
+        150,
+        220,
+        260
+      ],
+      "assumption": "Sales are collected and costs are paid in the same month.",
+      "shock": {
+        "description": "A catering customer will pay 200 JOD from month 1 in month 2 instead.",
+        "amount": 200,
+        "from_month": 1,
+        "to_month": 2
+      }
+    },
+    "tasks": [
+      {
+        "id": "CF",
+        "title": "Prepare a 3-month cash flow forecast",
+        "activity": "Cash flow forecast",
+        "required_actions": [
+          "open_cash_flow_sheet",
+          "submit_cash_flow"
+        ]
+      },
+      {
+        "id": "BE",
+        "title": "How many cups must we sell to cover our costs?",
+        "activity": "Break-even analysis",
+        "required_actions": [
+          "open_break_even_tool",
+          "submit_break_even"
+        ]
+      },
+      {
+        "id": "RISK",
+        "title": "A customer will pay late: what is the risk and what should we do?",
+        "activity": "Risk and decision",
+        "required_actions": [
+          "open_risk_brief",
+          "submit_revised_forecast",
+          "choose_decision"
+        ]
+      }
+    ],
+    "record_fields": [
+      "closing_balance_m1",
+      "closing_balance_m2",
+      "closing_balance_m3",
+      "shortfall_months",
+      "break_even_units",
+      "below_break_even_months",
+      "revised_closing_balance_m1",
+      "revised_closing_balance_m2",
+      "decision"
+    ],
+    "decisions": {
+      "raise_price": {
+        "en": "Raise the selling price",
+        "ar": "رفع سعر البيع"
+      },
+      "cut_fixed_costs": {
+        "en": "Cut some fixed costs",
+        "ar": "تخفيض بعض التكاليف الثابتة"
+      },
+      "negotiate_suppliers": {
+        "en": "Negotiate cheaper supplies",
+        "ar": "التفاوض مع الموردين على أسعار أقل"
+      },
+      "speed_up_collection": {
+        "en": "Ask the customer to pay on time",
+        "ar": "تسريع تحصيل دفعة الزبون"
+      },
+      "short_term_overdraft": {
+        "en": "Arrange a short-term bank overdraft",
+        "ar": "ترتيب سحب على المكشوف قصير الأجل"
+      },
+      "delay_spending": {
+        "en": "Delay non-essential spending",
+        "ar": "تأجيل المصاريف غير الضرورية"
+      }
+    },
+    "field_labels": {
+      "closing_balance_m1": "the closing balance for month 1 (JOD)",
+      "closing_balance_m2": "the closing balance for month 2 (JOD)",
+      "closing_balance_m3": "the closing balance for month 3 (JOD)",
+      "shortfall_months": "the months with a cash shortfall",
+      "break_even_units": "the break-even point (cups per month)",
+      "below_break_even_months": "the months with sales below break-even",
+      "revised_closing_balance_m1": "the revised closing balance for month 1 (JOD)",
+      "revised_closing_balance_m2": "the revised closing balance for month 2 (JOD)",
+      "decision": "the chosen action"
+    }
+  },
+  "skills": [
+    {
+      "id": "planning_tools",
+      "en": "Purpose of financial planning tools",
+      "ar": "فهم الغرض من أدوات التخطيط المالي"
+    },
+    {
+      "id": "cash_flow",
+      "en": "Cash flow forecasting",
+      "ar": "توقعات التدفق النقدي"
+    },
+    {
+      "id": "break_even",
+      "en": "Break-even analysis",
+      "ar": "تحليل نقطة التعادل"
+    },
+    {
+      "id": "risk_analysis",
+      "en": "Financial risk analysis",
+      "ar": "تحليل المخاطر المالية"
+    },
+    {
+      "id": "decision_making",
+      "en": "Decision making and evaluation",
+      "ar": "اتخاذ القرار وتقييمه"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "criterion": "B.P3",
+      "skill": "planning_tools",
+      "en": "Explain the purpose of a cash flow forecast for the café.",
+      "ar": "شرح الغرض من توقعات التدفق النقدي للمقهى.",
+      "check": {
+        "type": "nli",
+        "mode": "any",
+        "hypotheses": [
+          {
+            "en": "A cash flow forecast shows whether the business will have enough cash each month.",
+            "ar": "توقعات التدفق النقدي تبيّن إذا كان عند المشروع نقد كافٍ في كل شهر."
+          },
+          {
+            "en": "A cash flow forecast helps the owner plan for months when cash is low.",
+            "ar": "توقعات التدفق النقدي تساعد صاحب المشروع على التخطيط للأشهر التي يقل فيها النقد."
+          }
+        ]
+      },
+      "query": "importance of cash flow purpose benefits of cash flow forecasts",
+      "fallback": {
+        "en": "B.P3 asks you to explain the purpose of financial planning tools in this business. Say in your own words what a cash flow forecast tells the café owner.",
+        "ar": "المعيار B.P3 يطلب شرح الغرض من أدوات التخطيط المالي في هذا المشروع. احكِ بكلماتك شو بتحكي توقعات التدفق النقدي لصاحب المقهى."
+      },
+      "exercises": [
+        "BUS-EX1"
+      ]
+    },
+    {
+      "id": "R2",
+      "criterion": "B.P3",
+      "skill": "planning_tools",
+      "en": "Explain the purpose of break-even analysis for the café.",
+      "ar": "شرح الغرض من تحليل نقطة التعادل للمقهى.",
+      "check": {
+        "type": "nli",
+        "mode": "any",
+        "hypotheses": [
+          {
+            "en": "Break-even analysis shows how many units must be sold to cover all costs.",
+            "ar": "تحليل نقطة التعادل يبيّن عدد الوحدات التي يجب بيعها لتغطية كل التكاليف."
+          },
+          {
+            "en": "The break-even point is where revenue equals total costs.",
+            "ar": "نقطة التعادل هي النقطة التي تتساوى فيها الإيرادات مع التكاليف الكلية."
+          }
+        ]
+      },
+      "query": "benefits and limitations of break-even analysis break-even point",
+      "fallback": {
+        "en": "B.P3 also covers break-even analysis. Say in your own words what the break-even point tells the owner.",
+        "ar": "المعيار B.P3 يشمل كمان تحليل نقطة التعادل. احكِ بكلماتك شو بتحكي نقطة التعادل لصاحب المقهى."
+      },
+      "exercises": [
+        "BUS-EX2"
+      ]
+    },
+    {
+      "id": "R3",
+      "criterion": "B.P4",
+      "skill": "break_even",
+      "en": "Calculate the break-even point in cups per month.",
+      "ar": "حساب نقطة التعادل بعدد الأكواب في الشهر.",
+      "check": {
+        "type": "record_number",
+        "field": "break_even_units",
+        "task": "BE",
+        "expected_from": "break_even_units",
+        "tolerance": 0.5
+      },
+      "query": "calculating the break-even point using the break-even formula contribution per unit",
+      "fallback": {
+        "en": "The unit content covers calculating the break-even point with the break-even formula. Check how you used the fixed costs, the selling price and the variable cost per cup.",
+        "ar": "محتوى الوحدة يشمل حساب نقطة التعادل باستخدام معادلة التعادل. راجع كيف استخدمت التكاليف الثابتة وسعر البيع والتكلفة المتغيرة للكوب."
+      },
+      "hints": [
+        {
+          "en": "Think about the link between costs and the number of cups sold.",
+          "ar": "فكّر في العلاقة بين التكاليف وعدد الأكواب المباعة."
+        },
+        {
+          "en": "Work out the difference between the selling price and the variable cost of one cup.",
+          "ar": "احسب الفرق بين سعر البيع والتكلفة المتغيرة للكوب الواحد."
+        },
+        {
+          "en": "Use that difference to find how many cups cover the fixed costs.",
+          "ar": "استخدم هذا الفرق لتعرف كم كوب يغطي التكاليف الثابتة."
+        }
+      ],
+      "exercises": [
+        "BUS-EX2"
+      ]
+    },
+    {
+      "id": "R4",
+      "criterion": "B.P4",
+      "skill": "cash_flow",
+      "en": "Calculate the closing cash balance for each of the three months.",
+      "ar": "حساب الرصيد النقدي الختامي لكل شهر من الأشهر الثلاثة.",
+      "check": {
+        "type": "all_of",
+        "checks": [
+          {
+            "type": "record_number",
+            "field": "closing_balance_m1",
+            "task": "CF",
+            "expected_from": "closing_balance_m1",
+            "tolerance": 0.5
+          },
+          {
+            "type": "record_number",
+            "field": "closing_balance_m2",
+            "task": "CF",
+            "expected_from": "closing_balance_m2",
+            "tolerance": 0.5
+          },
+          {
+            "type": "record_number",
+            "field": "closing_balance_m3",
+            "task": "CF",
+            "expected_from": "closing_balance_m3",
+            "tolerance": 0.5
+          }
+        ]
+      },
+      "query": "cash balance opening balance closing balance net cash flow inflows outflows",
+      "fallback": {
+        "en": "The unit content covers inflows, outflows, net cash flow, and opening and closing balances. Check that each month starts with the previous month's closing balance.",
+        "ar": "محتوى الوحدة يشمل التدفقات الداخلة والخارجة وصافي التدفق والرصيد الافتتاحي والختامي. تأكد إن كل شهر يبدأ برصيد الشهر اللي قبله الختامي."
+      },
+      "hints": [
+        {
+          "en": "Net cash flow = inflows - outflows.",
+          "ar": "صافي التدفق النقدي = التدفقات الداخلة - التدفقات الخارجة."
+        },
+        {
+          "en": "Closing balance = opening balance + net cash flow.",
+          "ar": "الرصيد الختامي = الرصيد الافتتاحي + صافي التدفق النقدي."
+        }
+      ],
+      "exercises": [
+        "BUS-EX1"
+      ]
+    },
+    {
+      "id": "R5",
+      "criterion": "B.P4",
+      "skill": "cash_flow",
+      "en": "Identify the month(s) with a cash shortfall.",
+      "ar": "تحديد الشهر أو الأشهر التي فيها نقص في السيولة.",
+      "check": {
+        "type": "record_set",
+        "field": "shortfall_months",
+        "task": "CF",
+        "expected_from": "shortfall_months"
+      },
+      "query": "analysis of cash flow forecasts cash flow difficulties",
+      "fallback": {
+        "en": "Analysing a cash flow forecast includes spotting cash flow difficulties. Look for any month where the closing balance falls below zero.",
+        "ar": "تحليل توقعات التدفق النقدي يشمل اكتشاف صعوبات السيولة. دوّر على أي شهر رصيده الختامي أقل من صفر."
+      },
+      "exercises": [
+        "BUS-EX1"
+      ]
+    },
+    {
+      "id": "R6",
+      "criterion": "B.M2",
+      "skill": "risk_analysis",
+      "en": "Recalculate the forecast after the late customer payment.",
+      "ar": "إعادة حساب التوقعات بعد تأخر دفعة الزبون.",
+      "check": {
+        "type": "all_of",
+        "checks": [
+          {
+            "type": "record_number",
+            "field": "revised_closing_balance_m1",
+            "task": "RISK",
+            "expected_from": "revised_closing_balance_m1",
+            "tolerance": 0.5
+          },
+          {
+            "type": "record_number",
+            "field": "revised_closing_balance_m2",
+            "task": "RISK",
+            "expected_from": "revised_closing_balance_m2",
+            "tolerance": 0.5
+          }
+        ]
+      },
+      "query": "revise cash flow forecast timing of inflows risks related to cash inflows",
+      "fallback": {
+        "en": "The unit content covers revising cash flow forecasts. Move the late payment to the month it will actually arrive and recalculate the balances.",
+        "ar": "محتوى الوحدة يشمل تعديل توقعات التدفق النقدي. انقل الدفعة المتأخرة للشهر اللي رح توصل فيه فعلًا وأعد حساب الأرصدة."
+      },
+      "exercises": [
+        "BUS-EX3"
+      ]
+    },
+    {
+      "id": "R7",
+      "criterion": "B.M2",
+      "skill": "risk_analysis",
+      "en": "Analyse why month 1 is risky using the break-even point.",
+      "ar": "تحليل سبب خطورة الشهر الأول باستخدام نقطة التعادل.",
+      "check": {
+        "type": "nli",
+        "mode": "any",
+        "hypotheses": [
+          {
+            "en": "Sales in the first month are below the break-even point.",
+            "ar": "مبيعات الشهر الأول أقل من نقطة التعادل."
+          },
+          {
+            "en": "The café makes a loss in the first month because it sells fewer cups than it needs to cover its costs.",
+            "ar": "المقهى يخسر في الشهر الأول لأنه يبيع أكواب أقل من اللازم لتغطية تكاليفه."
+          }
+        ]
+      },
+      "query": "assessment of financial risks using cash flow and break-even analysis",
+      "fallback": {
+        "en": "B3 in the unit content is about assessing financial risks using cash flow and break-even analysis together. Compare month 1 sales with your break-even point.",
+        "ar": "الجزء B3 في محتوى الوحدة عن تقييم المخاطر المالية باستخدام التدفق النقدي ونقطة التعادل معًا. قارن مبيعات الشهر الأول بنقطة التعادل اللي حسبتها."
+      },
+      "exercises": [
+        "BUS-EX2"
+      ]
+    },
+    {
+      "id": "R8",
+      "criterion": "B.M2",
+      "skill": "risk_analysis",
+      "en": "Explain how the late payment affects cash in month 1.",
+      "ar": "شرح أثر تأخر الدفعة على النقد في الشهر الأول.",
+      "check": {
+        "type": "nli",
+        "mode": "any",
+        "hypotheses": [
+          {
+            "en": "The late payment reduces the cash available in the first month.",
+            "ar": "تأخر الدفعة يقلل النقد المتوفر في الشهر الأول."
+          },
+          {
+            "en": "The cash shortfall in the first month gets bigger because the customer pays late.",
+            "ar": "نقص النقد في الشهر الأول يزيد لأن الزبون يدفع متأخرًا."
+          }
+        ]
+      },
+      "query": "risks related to cash inflows timing of inflows",
+      "fallback": {
+        "en": "The unit content lists risks related to cash inflows. Explain what happens to month 1 when money that was expected arrives later.",
+        "ar": "محتوى الوحدة يذكر المخاطر المرتبطة بالتدفقات الداخلة. اشرح شو بصير بالشهر الأول لما مصاري متوقعة توصل متأخر."
+      },
+      "exercises": [
+        "BUS-EX3"
+      ]
+    },
+    {
+      "id": "R9",
+      "criterion": "B.D2",
+      "skill": "decision_making",
+      "en": "Choose an action and explain how it helps the café.",
+      "ar": "اختيار إجراء وشرح كيف يساعد المقهى.",
+      "check": {
+        "type": "nli_by_choice",
+        "field": "decision",
+        "task": "RISK",
+        "hypotheses_by_choice": {
+          "raise_price": {
+            "en": "A higher selling price lowers the break-even point.",
+            "ar": "رفع سعر البيع يخفض نقطة التعادل."
+          },
+          "cut_fixed_costs": {
+            "en": "Lower fixed costs reduce the break-even point.",
+            "ar": "تخفيض التكاليف الثابتة يخفض نقطة التعادل."
+          },
+          "negotiate_suppliers": {
+            "en": "Cheaper supplies increase the contribution from each cup.",
+            "ar": "المواد الأرخص تزيد مساهمة كل كوب في تغطية التكاليف."
+          },
+          "speed_up_collection": {
+            "en": "Getting the payment on time improves cash flow in the first month.",
+            "ar": "تحصيل الدفعة في وقتها يحسّن التدفق النقدي في الشهر الأول."
+          },
+          "short_term_overdraft": {
+            "en": "An overdraft covers the cash shortfall in the first month.",
+            "ar": "السحب على المكشوف يغطي نقص النقد في الشهر الأول."
+          },
+          "delay_spending": {
+            "en": "Delaying spending keeps more cash in the business in the first month.",
+            "ar": "تأجيل المصاريف يبقي نقدًا أكثر في المشروع في الشهر الأول."
+          }
+        }
+      },
+      "query": "actions that can be taken by a business to address cash flow difficulties",
+      "fallback": {
+        "en": "The unit content covers actions a business can take to address cash flow difficulties. Explain how your chosen action changes the café's cash or costs.",
+        "ar": "محتوى الوحدة يشمل الإجراءات اللي بيقدر المشروع ياخذها لمعالجة صعوبات السيولة. اشرح كيف الإجراء اللي اخترته بيغيّر نقد المقهى أو تكاليفه."
+      },
+      "exercises": [
+        "BUS-EX4"
+      ]
+    },
+    {
+      "id": "R10",
+      "criterion": "B.D2",
+      "skill": "decision_making",
+      "en": "Evaluate a drawback or risk of the chosen action.",
+      "ar": "تقييم عيب أو خطر للإجراء المختار.",
+      "check": {
+        "type": "nli_by_choice",
+        "field": "decision",
+        "task": "RISK",
+        "hypotheses_by_choice": {
+          "raise_price": {
+            "en": "A higher price may cause some customers to stop buying.",
+            "ar": "رفع السعر قد يجعل بعض الزبائن يتوقفون عن الشراء."
+          },
+          "cut_fixed_costs": {
+            "en": "Cutting costs may lower the quality of the service.",
+            "ar": "تخفيض التكاليف قد يقلل جودة الخدمة."
+          },
+          "negotiate_suppliers": {
+            "en": "Suppliers may refuse to lower their prices.",
+            "ar": "الموردون قد يرفضون تخفيض أسعارهم."
+          },
+          "speed_up_collection": {
+            "en": "Pressing the customer to pay early may damage the relationship with the customer.",
+            "ar": "الضغط على الزبون ليدفع مبكرًا قد يضر العلاقة معه."
+          },
+          "short_term_overdraft": {
+            "en": "An overdraft has interest costs.",
+            "ar": "السحب على المكشوف عليه فوائد."
+          },
+          "delay_spending": {
+            "en": "Delaying spending may cause problems later.",
+            "ar": "تأجيل المصاريف قد يسبب مشاكل لاحقًا."
+          }
+        }
+      },
+      "query": "benefits and limitations evaluate the impact of factors on financial risks",
+      "fallback": {
+        "en": "Distinction criterion B.D2 asks you to evaluate the impact of different factors on financial risks. A good evaluation also weighs the downside of the action you chose.",
+        "ar": "معيار Distinction B.D2 يطلب تقييم أثر العوامل المختلفة على المخاطر المالية. التقييم الجيد يوازن كمان عيوب الإجراء اللي اخترته."
+      },
+      "exercises": [
+        "BUS-EX4"
+      ]
+    },
+    {
+      "id": "R11",
+      "criterion": "B.D2",
+      "skill": "decision_making",
+      "en": "Judge which risk matters most for the café and why.",
+      "ar": "الحكم على أي خطر هو الأهم للمقهى ولماذا.",
+      "check": {
+        "type": "nli",
+        "mode": "any",
+        "hypotheses": [
+          {
+            "en": "The cash shortage in the first month is the most serious risk for the café.",
+            "ar": "نقص النقد في الشهر الأول هو أخطر مشكلة تواجه المقهى."
+          },
+          {
+            "en": "Running out of cash in the first month is the biggest risk for the café.",
+            "ar": "نفاد النقد في الشهر الأول هو أكبر خطر على المقهى."
+          }
+        ]
+      },
+      "query": "evaluate the impact of different factors that impact on financial risks",
+      "fallback": {
+        "en": "B.D2 is about weighing different factors against each other. Decide which risk would hurt the café most, and use your numbers to support it.",
+        "ar": "المعيار B.D2 عن موازنة العوامل المختلفة مع بعض. قرر أي خطر بيضر المقهى أكثر، واستخدم أرقامك لتدعم رأيك."
+      },
+      "exercises": [
+        "BUS-EX5"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "BUS-EX1",
+      "skill": "cash_flow",
+      "en": "Cash flow forecast for a juice stand with different numbers.",
+      "ar": "توقعات تدفق نقدي لكشك عصير بأرقام مختلفة."
+    },
+    {
+      "id": "BUS-EX2",
+      "skill": "break_even",
+      "en": "Break-even drill: three businesses, find each break-even point and compare it with expected sales.",
+      "ar": "تمرين تعادل: ثلاث مشاريع، احسب نقطة التعادل لكل واحد وقارنها بالمبيعات المتوقعة."
+    },
+    {
+      "id": "BUS-EX3",
+      "skill": "risk_analysis",
+      "en": "A supplier raises prices by 20%: revise the forecast and explain the effect.",
+      "ar": "مورد رفع أسعاره 20%: عدّل التوقعات واشرح الأثر."
+    },
+    {
+      "id": "BUS-EX4",
+      "skill": "decision_making",
+      "en": "Pick one of two actions for a bakery and give one benefit and one drawback.",
+      "ar": "اختر واحد من إجراءين لمخبز واذكر ميزة وعيب."
+    },
+    {
+      "id": "BUS-EX5",
+      "skill": "decision_making",
+      "en": "Rank three risks for a small shop and justify the top one with numbers.",
+      "ar": "رتّب ثلاث مخاطر لمحل صغير وبرّر الخطر الأول بالأرقام."
+    }
+  ]
+}

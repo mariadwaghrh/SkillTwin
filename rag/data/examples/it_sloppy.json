@@ -1,0 +1,75 @@
+{
+ "unit_id": "it_u12",
+ "log": [
+  {
+   "type": "action",
+   "task": "T1",
+   "name": "set_hostname"
+  },
+  {
+   "type": "action",
+   "task": "T1",
+   "name": "join_network"
+  },
+  {
+   "type": "action",
+   "task": "T1",
+   "name": "create_standard_user"
+  },
+  {
+   "type": "action",
+   "task": "T1",
+   "name": "install_antivirus"
+  },
+  {
+   "type": "action",
+   "task": "T2",
+   "name": "check_printer_power_cable"
+  },
+  {
+   "type": "action",
+   "task": "T2",
+   "name": "install_printer_driver_official"
+  },
+  {
+   "type": "action",
+   "task": "T2",
+   "name": "print_test_page"
+  },
+  {
+   "type": "action",
+   "task": "T3",
+   "name": "create_folder"
+  },
+  {
+   "type": "action",
+   "task": "T3",
+   "name": "set_permissions_accounts_group"
+  },
+  {
+   "type": "action",
+   "task": "T3",
+   "name": "test_access_as_accounts_user"
+  },
+  {
+   "type": "action",
+   "task": "T3",
+   "name": "set_permissions_everyone_full_control"
+  },
+  {
+   "type": "action",
+   "task": "T6",
+   "name": "install_ram_upgrade"
+  },
+  {
+   "type": "action",
+   "task": "T6",
+   "name": "run_performance_monitor"
+  },
+  {
+   "type": "claim",
+   "task": "T6",
+   "text": "I fixed it."
+  }
+ ]
+}

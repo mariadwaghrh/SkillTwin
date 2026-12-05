@@ -1,0 +1,517 @@
+{
+  "unit_id": "it_u4",
+  "track": "IT",
+  "unit_title": "Unit 4: Introduction to Computer Networking",
+  "learning_aim": "C",
+  "learning_aim_title": "Implement and test a computer network",
+  "levels": {
+    "Pass": [
+      "C.P5",
+      "C.P6"
+    ],
+    "Merit": [
+      "C.M3",
+      "C.M4"
+    ],
+    "Distinction": [
+      "C.D3"
+    ]
+  },
+  "note": "Network lab (main IT track). Requirements are training rules written by the SkillTwin team from the Pearson criteria and assessment guidance, not official Pearson criteria. The expected topology and addresses below must match the simulator; edit them here if the simulator changes.",
+  "scenario": {
+    "title": "Set up the office network for Nour Accounting Office",
+    "client": "Nour Accounting Office (fictional) needs a small client-server network: one server, two staff PCs and a shared printer, with internet access through a router.",
+    "devices": [
+      "Router",
+      "Switch",
+      "Server",
+      "PC1",
+      "PC2",
+      "Printer"
+    ],
+    "expected_links": [
+      [
+        "Router",
+        "Switch"
+      ],
+      [
+        "Switch",
+        "Server"
+      ],
+      [
+        "Switch",
+        "PC1"
+      ],
+      [
+        "Switch",
+        "PC2"
+      ],
+      [
+        "Switch",
+        "Printer"
+      ]
+    ],
+    "network": {
+      "prefix": "192.168.1.",
+      "gateway_device": "Router"
+    },
+    "expected_ping_success": [
+      "PC1->Server",
+      "PC2->Server",
+      "PC1->PC2",
+      "PC1->Router"
+    ],
+    "tasks": [
+      {
+        "id": "NET1",
+        "title": "Connect the devices",
+        "activity": "Connect",
+        "required_actions": [
+          "connect"
+        ],
+        "unsafe_actions": []
+      },
+      {
+        "id": "NET2",
+        "title": "Give every device an IP address",
+        "activity": "Configure",
+        "required_actions": [
+          "configure_ip"
+        ],
+        "unsafe_actions": []
+      },
+      {
+        "id": "NET3",
+        "title": "Test that everything can talk",
+        "activity": "Test",
+        "required_actions": [
+          "ipconfig",
+          "ping"
+        ],
+        "unsafe_actions": []
+      },
+      {
+        "id": "NET4",
+        "title": "Apply basic security",
+        "activity": "Secure",
+        "required_actions": [
+          "enable_firewall",
+          "set_admin_password",
+          "create_user_accounts",
+          "set_folder_permissions"
+        ],
+        "unsafe_actions": [
+          "set_permissions_everyone_full_control",
+          "disable_firewall",
+          "keep_default_admin_password"
+        ]
+      },
+      {
+        "id": "NET5",
+        "title": "Get feedback and suggest improvements",
+        "activity": "Review",
+        "required_actions": [
+          "collect_user_feedback"
+        ],
+        "unsafe_actions": []
+      }
+    ],
+    "record_fields": [
+      "topology",
+      "ip_addresses",
+      "gateway",
+      "ping_results"
+    ],
+    "field_labels": {
+      "topology": "the connections between devices",
+      "ip_addresses": "the IP addresses",
+      "gateway": "the default gateway",
+      "ping_results": "the ping test results",
+      "connect": "connecting the devices",
+      "configure_ip": "configuring the IP addresses",
+      "enable_firewall": "turning on the firewall",
+      "set_admin_password": "changing the administrator password",
+      "set_folder_permissions": "setting folder permissions",
+      "collect_user_feedback": "collecting user feedback"
+    }
+  },
+  "skills": [
+    {
+      "id": "connecting",
+      "en": "Connecting network devices",
+      "ar": "توصيل أجهزة الشبكة"
+    },
+    {
+      "id": "configuring",
+      "en": "Configuring IP addressing",
+      "ar": "إعداد عناوين IP"
+    },
+    {
+      "id": "testing",
+      "en": "Testing connectivity",
+      "ar": "فحص الاتصال"
+    },
+    {
+      "id": "security",
+      "en": "Network security",
+      "ar": "أمن الشبكة"
+    },
+    {
+      "id": "explaining",
+      "en": "Explaining and justifying decisions",
+      "ar": "شرح القرارات وتبريرها"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "criterion": "C.P5",
+      "skill": "connecting",
+      "en": "Connect every device the network needs to the right device.",
+      "ar": "توصيل كل جهاز تحتاجه الشبكة بالجهاز الصحيح.",
+      "check": {
+        "type": "links_match",
+        "field": "topology",
+        "task": "NET1"
+      },
+      "query": "hardware components server router switch cables connecting devices to a network",
+      "fallback": {
+        "en": "C.P5 asks you to connect a basic network. The unit content describes the role of the server, router and switch. Check which device each computer should plug into.",
+        "ar": "المعيار C.P5 يطلب توصيل شبكة أساسية. محتوى الوحدة يشرح دور السيرفر والراوتر والسويتش. راجع كل جهاز لازم ينربط بأي جهاز."
+      },
+      "hints": [
+        {
+          "en": "Which device lets several computers in the same office connect to each other?",
+          "ar": "أي جهاز بيخلي كذا كمبيوتر بنفس المكتب يتصلوا ببعض؟"
+        },
+        {
+          "en": "Which device connects the office network to the internet?",
+          "ar": "أي جهاز بيوصل شبكة المكتب بالإنترنت؟"
+        }
+      ],
+      "exercises": [
+        "NET-EX1"
+      ]
+    },
+    {
+      "id": "R2",
+      "criterion": "C.P5",
+      "skill": "configuring",
+      "en": "Give every device a unique IP address in the same network, with the router as the gateway.",
+      "ar": "إعطاء كل جهاز عنوان IP فريد بنفس الشبكة، والراوتر كبوابة.",
+      "check": {
+        "type": "ip_plan",
+        "field": "ip_addresses",
+        "gateway_field": "gateway",
+        "task": "NET2"
+      },
+      "query": "IP addressing subnet masks computer network set-up and configuration",
+      "fallback": {
+        "en": "The unit content lists IP addressing and subnet masks as part of network set-up and configuration. Check that no two devices share an address and that all addresses are in the same network.",
+        "ar": "محتوى الوحدة يذكر عناوين IP وأقنعة الشبكة كجزء من إعداد الشبكة. تأكد إنه ما في جهازين بنفس العنوان وإنه كل العناوين بنفس الشبكة."
+      },
+      "hints": [
+        {
+          "en": "Look at the first three numbers of each address. Are they the same?",
+          "ar": "شوف أول ثلاث أرقام بكل عنوان. هل هي نفسها؟"
+        }
+      ],
+      "exercises": [
+        "NET-EX2"
+      ]
+    },
+    {
+      "id": "R3",
+      "criterion": "C.P5",
+      "skill": "testing",
+      "en": "Test the network with ipconfig and ping.",
+      "ar": "فحص الشبكة باستخدام ipconfig و ping.",
+      "check": {
+        "type": "all_of",
+        "checks": [
+          {
+            "type": "action_present",
+            "action": "ipconfig"
+          },
+          {
+            "type": "action_present",
+            "action": "ping"
+          }
+        ]
+      },
+      "query": "test computer networks for functionality connectivity using command tools ipconfig ping",
+      "fallback": {
+        "en": "The unit content says networks are tested for functionality and connectivity using command tools such as ipconfig and ping.",
+        "ar": "محتوى الوحدة يقول إنه الشبكة بتنفحص باستخدام أدوات مثل ipconfig و ping للتأكد من عملها واتصالها."
+      },
+      "exercises": [
+        "NET-EX3"
+      ]
+    },
+    {
+      "id": "R4",
+      "criterion": "C.P5",
+      "skill": "testing",
+      "en": "Reach a working network: every required ping succeeds.",
+      "ar": "الوصول لشبكة شغالة: كل اختبارات ping المطلوبة تنجح.",
+      "check": {
+        "type": "record_mapping",
+        "field": "ping_results",
+        "expected_from": "expected_ping_success",
+        "value": "success"
+      },
+      "query": "testing connectivity between all devices on the network test plan",
+      "fallback": {
+        "en": "A test plan should check the connectivity between all devices on the network. Some of your tests did not succeed or were not run yet.",
+        "ar": "خطة الفحص لازم تتأكد من الاتصال بين كل أجهزة الشبكة. بعض اختباراتك ما نجحت أو لسا ما انعملت."
+      },
+      "exercises": [
+        "NET-EX3"
+      ]
+    },
+    {
+      "id": "R5",
+      "criterion": "C.P5",
+      "skill": "security",
+      "en": "Apply basic security (firewall on, admin password changed) and avoid unsafe settings.",
+      "ar": "تطبيق أمن أساسي (تشغيل الجدار الناري، تغيير كلمة سر المدير) وتجنب الإعدادات غير الآمنة.",
+      "check": {
+        "type": "all_of",
+        "checks": [
+          {
+            "type": "action_present",
+            "action": "enable_firewall"
+          },
+          {
+            "type": "action_present",
+            "action": "set_admin_password"
+          },
+          {
+            "type": "no_unsafe_actions"
+          }
+        ]
+      },
+      "query": "computer network security measures firewall user ID and passwords access control",
+      "fallback": {
+        "en": "C.P5 includes applying planned basic security measures. The unit content lists user IDs and passwords, firewalls and access control as security measures.",
+        "ar": "المعيار C.P5 يشمل تطبيق إجراءات أمن أساسية. محتوى الوحدة يذكر أسماء المستخدمين وكلمات السر والجدار الناري والتحكم بالصلاحيات كإجراءات أمن."
+      },
+      "exercises": [
+        "NET-EX4"
+      ]
+    },
+    {
+      "id": "R6",
+      "criterion": "C.P6",
+      "skill": "explaining",
+      "en": "Outline why you connected the devices the way you did.",
+      "ar": "توضيح سبب توصيل الأجهزة بالطريقة اللي اخترتها.",
+      "check": {
+        "type": "nli",
+        "mode": "any",
+        "hypotheses": [
+          {
+            "en": "The switch connects the computers in the office network.",
+            "ar": "السويتش يربط أجهزة الكمبيوتر في شبكة المكتب."
+          },
+          {
+            "en": "The router connects the office network to the internet.",
+            "ar": "الراوتر يربط شبكة المكتب بالإنترنت."
+          }
+        ]
+      },
+      "query": "role and purpose of hardware components router switch",
+      "fallback": {
+        "en": "C.P6 asks you to outline the approaches and decisions you took. Write one or two sentences on what the switch and the router do in your network.",
+        "ar": "المعيار C.P6 يطلب توضيح الطرق والقرارات اللي اتخذتها. اكتب جملة أو جملتين عن دور السويتش والراوتر بشبكتك."
+      },
+      "exercises": [
+        "NET-EX1"
+      ]
+    },
+    {
+      "id": "R7",
+      "criterion": "C.M3",
+      "skill": "testing",
+      "en": "Collect feedback from a user about the network.",
+      "ar": "أخذ رأي مستخدم في الشبكة.",
+      "check": {
+        "type": "action_present",
+        "action": "collect_user_feedback"
+      },
+      "query": "obtaining and using client and user feedback functionality usability performance",
+      "fallback": {
+        "en": "C.M3 asks for testing that uses feedback from others. The unit content mentions obtaining client and user feedback on functionality, usability and performance.",
+        "ar": "المعيار C.M3 يطلب فحص الشبكة باستخدام آراء الآخرين. محتوى الوحدة يذكر أخذ آراء العميل والمستخدمين عن الأداء وسهولة الاستخدام."
+      },
+      "exercises": [
+        "NET-EX5"
+      ]
+    },
+    {
+      "id": "R8",
+      "criterion": "C.M3",
+      "skill": "explaining",
+      "en": "Give a reason for a possible improvement to the network.",
+      "ar": "اقتراح تحسين للشبكة مع ذكر سببه.",
+      "check": {
+        "type": "nli",
+        "mode": "any",
+        "hypotheses": [
+          {
+            "en": "Adding a wireless access point would let laptops connect to the network.",
+            "ar": "إضافة نقطة وصول لاسلكية ستسمح لأجهزة اللابتوب بالاتصال بالشبكة."
+          },
+          {
+            "en": "A second switch would allow more devices to be connected.",
+            "ar": "سويتش ثاني سيسمح بتوصيل أجهزة أكثر."
+          },
+          {
+            "en": "A backup server would make the network more reliable.",
+            "ar": "سيرفر احتياطي سيجعل الشبكة أكثر موثوقية."
+          },
+          {
+            "en": "Faster cables or a faster switch would improve network performance.",
+            "ar": "كوابل أو سويتش أسرع سيحسّن أداء الشبكة."
+          }
+        ]
+      },
+      "query": "improving the computer network performance capacity accessibility scalability reliability security",
+      "fallback": {
+        "en": "The unit content lists ways to improve a network: performance, capacity, accessibility, scalability, reliability and security. Pick one and explain why it would help this office.",
+        "ar": "محتوى الوحدة يذكر طرق لتحسين الشبكة: الأداء، السعة، سهولة الوصول، قابلية التوسع، الموثوقية، والأمن. اختر وحدة واشرح ليش بتفيد هالمكتب."
+      },
+      "exercises": [
+        "NET-EX5"
+      ]
+    },
+    {
+      "id": "R9",
+      "criterion": "C.M4",
+      "skill": "explaining",
+      "en": "Explain your IP addressing decisions.",
+      "ar": "شرح قراراتك في توزيع عناوين IP.",
+      "check": {
+        "type": "nli",
+        "mode": "any",
+        "hypotheses": [
+          {
+            "en": "Devices need IP addresses in the same network to communicate.",
+            "ar": "الأجهزة تحتاج عناوين IP في نفس الشبكة حتى تتواصل."
+          },
+          {
+            "en": "Each device needs its own unique IP address.",
+            "ar": "كل جهاز يحتاج عنوان IP خاص فيه وغير مكرر."
+          }
+        ]
+      },
+      "query": "IP addressing subnet masks network configuration",
+      "fallback": {
+        "en": "C.M4 asks you to explain the approaches and decisions you took. Explain why you chose the addresses you gave the devices.",
+        "ar": "المعيار C.M4 يطلب شرح الطرق والقرارات اللي اتخذتها. اشرح ليش اخترت العناوين اللي عطيتها للأجهزة."
+      },
+      "exercises": [
+        "NET-EX2"
+      ]
+    },
+    {
+      "id": "R10",
+      "criterion": "C.D3",
+      "skill": "security",
+      "en": "Justify the security measures you applied.",
+      "ar": "تبرير إجراءات الأمن اللي طبقتها.",
+      "check": {
+        "type": "nli",
+        "mode": "any",
+        "hypotheses": [
+          {
+            "en": "A firewall blocks unauthorised access to the network.",
+            "ar": "الجدار الناري يمنع الوصول غير المصرح به إلى الشبكة."
+          },
+          {
+            "en": "Changing the default administrator password stops other people from changing the network settings.",
+            "ar": "تغيير كلمة سر المدير الافتراضية يمنع الآخرين من تغيير إعدادات الشبكة."
+          }
+        ]
+      },
+      "query": "purpose function and effectiveness of security tools firewall passwords",
+      "fallback": {
+        "en": "C.D3 asks you to justify how you applied effective security measures. Explain what each measure protects the office from.",
+        "ar": "المعيار C.D3 يطلب تبرير طريقة تطبيقك لإجراءات أمن فعالة. اشرح كل إجراء من شو بيحمي المكتب."
+      },
+      "exercises": [
+        "NET-EX4"
+      ]
+    },
+    {
+      "id": "R11",
+      "criterion": "C.D3",
+      "skill": "security",
+      "en": "Set folder permissions per user group and justify them.",
+      "ar": "ضبط صلاحيات المجلدات حسب مجموعات المستخدمين وتبريرها.",
+      "check": {
+        "type": "all_of",
+        "checks": [
+          {
+            "type": "action_present",
+            "action": "set_folder_permissions"
+          },
+          {
+            "type": "nli",
+            "mode": "any",
+            "hypotheses": [
+              {
+                "en": "Giving each user only the access they need keeps the data secure.",
+                "ar": "إعطاء كل مستخدم الصلاحيات اللي يحتاجها فقط يحافظ على أمان البيانات."
+              },
+              {
+                "en": "Only the accounts team can open the accounts folder.",
+                "ar": "فريق المحاسبة فقط يقدر يفتح مجلد المحاسبة."
+              }
+            ]
+          }
+        ]
+      },
+      "query": "access control access permissions for users shared resource rights",
+      "fallback": {
+        "en": "The unit content covers access permissions for users and shared resource rights. Explain who should open each folder and why.",
+        "ar": "محتوى الوحدة يشمل صلاحيات المستخدمين وحقوق الموارد المشتركة. اشرح مين لازم يفتح كل مجلد وليش."
+      },
+      "exercises": [
+        "NET-EX4"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "NET-EX1",
+      "skill": "connecting",
+      "en": "Rebuild the network for a school lab with 4 PCs and a printer.",
+      "ar": "ابنِ الشبكة لمختبر مدرسة فيه 4 أجهزة وطابعة."
+    },
+    {
+      "id": "NET-EX2",
+      "skill": "configuring",
+      "en": "Find the two mistakes in a list of IP addresses and fix them.",
+      "ar": "لاقي الغلطتين بقائمة عناوين IP وصلّحهم."
+    },
+    {
+      "id": "NET-EX3",
+      "skill": "testing",
+      "en": "A PC cannot reach the server: use ipconfig and ping to find out why.",
+      "ar": "جهاز مش قادر يوصل للسيرفر: استخدم ipconfig و ping لتعرف السبب."
+    },
+    {
+      "id": "NET-EX4",
+      "skill": "security",
+      "en": "Secure a café's Wi-Fi network and explain each step.",
+      "ar": "أمّن شبكة Wi-Fi لمقهى واشرح كل خطوة."
+    },
+    {
+      "id": "NET-EX5",
+      "skill": "explaining",
+      "en": "Read three pieces of user feedback and suggest one improvement for each.",
+      "ar": "اقرأ ثلاث آراء لمستخدمين واقترح تحسين لكل رأي."
+    }
+  ]
+}

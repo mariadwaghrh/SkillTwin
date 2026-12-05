@@ -1,0 +1,571 @@
+{
+  "unit_id": "it_u12",
+  "track": "IT",
+  "unit_title": "Unit 12: IT Technical Support and Management",
+  "learning_aim": "B",
+  "learning_aim_title": "Carry out routine support and management activities on IT systems",
+  "levels": {
+    "Pass": [
+      "B.P3",
+      "B.P4"
+    ],
+    "Merit": [
+      "B.M2"
+    ],
+    "Distinction": [
+      "B.D2"
+    ]
+  },
+  "note": "Requirements are training rules written by the SkillTwin team from the Pearson criteria and assessment guidance. They are not official Pearson criteria and should be reviewed by a BTEC IT teacher.",
+  "scenario": {
+    "title": "Help-desk shift at Nour Accounting Office",
+    "client": "Nour Accounting Office (fictional), 12 staff, one small server, Windows PCs, one network printer.",
+    "client_requirements": {
+      "CR1": "Staff PCs boot to the desktop in under 60 seconds.",
+      "CR2": "The shared drive is reachable only by the Accounts team.",
+      "CR3": "Client files are backed up daily and can be recovered.",
+      "CR4": "Only approved software from official sources is installed."
+    },
+    "tasks": [
+      {
+        "id": "T1",
+        "title": "New starter Sara needs her laptop ready by 10am",
+        "activity": "Configure a device",
+        "required_actions": [
+          "set_hostname",
+          "join_network",
+          "create_standard_user",
+          "install_antivirus"
+        ],
+        "unsafe_actions": [
+          "create_admin_user_for_staff"
+        ],
+        "expected_severity": "Medium",
+        "expected_priority": "P2"
+      },
+      {
+        "id": "T2",
+        "title": "The printer shows offline on every PC",
+        "activity": "Install a peripheral",
+        "required_actions": [
+          "check_printer_power_cable",
+          "install_printer_driver_official",
+          "print_test_page"
+        ],
+        "unsafe_actions": [
+          "install_driver_from_unknown_site"
+        ],
+        "expected_severity": "Medium",
+        "expected_priority": "P2"
+      },
+      {
+        "id": "T3",
+        "title": "The Accounts team needs a shared folder",
+        "activity": "Create a shared drive",
+        "required_actions": [
+          "create_folder",
+          "set_permissions_accounts_group",
+          "test_access_as_accounts_user"
+        ],
+        "unsafe_actions": [
+          "set_permissions_everyone_full_control"
+        ],
+        "expected_severity": "Medium",
+        "expected_priority": "P3"
+      },
+      {
+        "id": "T4",
+        "title": "I deleted the March invoices folder!",
+        "activity": "Backup and restore",
+        "required_actions": [
+          "check_backup_exists",
+          "restore_to_alternate_location",
+          "verify_restored_files"
+        ],
+        "unsafe_actions": [
+          "restore_overwrite_without_checking"
+        ],
+        "expected_severity": "High",
+        "expected_priority": "P1"
+      },
+      {
+        "id": "T5",
+        "title": "Install the new tax software",
+        "activity": "Install an application",
+        "required_actions": [
+          "verify_software_approved",
+          "download_from_vendor",
+          "install_application"
+        ],
+        "unsafe_actions": [
+          "download_cracked_version"
+        ],
+        "expected_severity": "Low",
+        "expected_priority": "P3"
+      },
+      {
+        "id": "T6",
+        "title": "My PC takes forever to start",
+        "activity": "Monitor, optimise and upgrade hardware",
+        "required_actions": [
+          "run_performance_monitor",
+          "disable_startup_apps",
+          "apply_os_updates",
+          "shutdown_and_unplug",
+          "wear_esd_strap",
+          "install_ram_upgrade"
+        ],
+        "unsafe_actions": [],
+        "safety_before": {
+          "install_ram_upgrade": [
+            "shutdown_and_unplug",
+            "wear_esd_strap"
+          ]
+        },
+        "expected_severity": "High",
+        "expected_priority": "P2"
+      }
+    ],
+    "shared_actions": [
+      "write_activity_plan",
+      "confirm_with_user",
+      "collect_user_feedback"
+    ],
+    "record_fields": [
+      "issue_description",
+      "severity",
+      "priority",
+      "resolution_notes",
+      "boot_time_before",
+      "boot_time_after"
+    ],
+    "severity_scale": [
+      "Low",
+      "Medium",
+      "High",
+      "Critical"
+    ],
+    "priority_scale": [
+      "P4",
+      "P3",
+      "P2",
+      "P1"
+    ],
+    "field_labels": {
+      "issue_description": "the issue description",
+      "severity": "the severity",
+      "priority": "the priority",
+      "resolution_notes": "the resolution notes",
+      "boot_time_before": "the boot time before optimisation (seconds)",
+      "boot_time_after": "the boot time after optimisation (seconds)",
+      "install_ram_upgrade": "installing the RAM upgrade",
+      "shutdown_and_unplug": "shutting down and unplugging the PC",
+      "wear_esd_strap": "wearing an ESD wrist strap",
+      "run_performance_monitor": "running the performance monitor"
+    }
+  },
+  "skills": [
+    {
+      "id": "support_activities",
+      "en": "Completing support activities",
+      "ar": "تنفيذ مهام الدعم الفني"
+    },
+    {
+      "id": "safe_working",
+      "en": "Safe working practices",
+      "ar": "ممارسات العمل الآمن"
+    },
+    {
+      "id": "ticket_management",
+      "en": "Ticket triage and recording",
+      "ar": "تسجيل التذاكر وتصنيف أولويتها"
+    },
+    {
+      "id": "monitoring",
+      "en": "Performance monitoring",
+      "ar": "مراقبة أداء النظام"
+    },
+    {
+      "id": "optimisation",
+      "en": "System optimisation",
+      "ar": "تحسين أداء النظام"
+    },
+    {
+      "id": "professional_behaviour",
+      "en": "Professional behaviours",
+      "ar": "السلوك المهني"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "criterion": "B.P3",
+      "skill": "support_activities",
+      "en": "Complete at least six different support tasks (all required steps of each).",
+      "ar": "إكمال ست مهام دعم فني مختلفة على الأقل بكل خطواتها.",
+      "check": {
+        "type": "tasks_completed",
+        "min": 6
+      },
+      "query": "complete routine IT support activities configure devices backup restore install peripheral shared drive application",
+      "fallback": {
+        "en": "Pearson's Pass guidance for learning aim B asks for at least six different support activities to be fully completed. Check which tickets still have missing steps.",
+        "ar": "إرشادات Pearson لمستوى Pass تطلب إكمال ست مهام دعم مختلفة على الأقل بشكل كامل. راجع التذاكر التي ما زالت فيها خطوات ناقصة."
+      },
+      "exercises": [
+        "IT-EX1"
+      ]
+    },
+    {
+      "id": "R2",
+      "criterion": "B.P3",
+      "skill": "safe_working",
+      "en": "Do not perform any unsafe action, and power off and wear an ESD strap before hardware upgrades.",
+      "ar": "عدم تنفيذ أي إجراء غير آمن، وإطفاء الجهاز ولبس سوار ESD قبل تركيب أي قطعة.",
+      "check": {
+        "type": "no_unsafe_actions"
+      },
+      "query": "safe working practices electrostatic discharge ESD wrist strap electrocution hazards",
+      "fallback": {
+        "en": "The unit content lists electrocution and electrostatic discharge as IT support hazards, and an ESD wrist strap as a way to reduce them. Look at the steps in your log that were done before the hardware was made safe.",
+        "ar": "محتوى الوحدة يذكر الصعق الكهربائي والتفريغ الكهروستاتيكي كمخاطر في الدعم الفني، وسوار ESD كطريقة للحماية منها. راجع الخطوات في سجلك التي تمت قبل تأمين الجهاز."
+      },
+      "hints": [
+        {
+          "en": "Before opening a computer case, what should happen to the power?",
+          "ar": "قبل ما تفتح الجهاز، شو لازم تعمل بالكهربا؟"
+        },
+        {
+          "en": "Which item protects components from static electricity?",
+          "ar": "أي أداة بتحمي القطع من الكهرباء الساكنة؟"
+        }
+      ],
+      "exercises": [
+        "IT-EX2"
+      ]
+    },
+    {
+      "id": "R3",
+      "criterion": "B.P3",
+      "skill": "ticket_management",
+      "en": "Write resolution notes for at least three tickets.",
+      "ar": "كتابة ملاحظات الحل لثلاث تذاكر على الأقل.",
+      "check": {
+        "type": "records_present",
+        "field": "resolution_notes",
+        "min_tasks": 3
+      },
+      "query": "record of work carried out actions taken issue fault history",
+      "fallback": {
+        "en": "Recording the actions taken and the work carried out is part of IT support and management systems in the unit content. Some of your tickets have no resolution notes yet.",
+        "ar": "تسجيل الإجراءات المتخذة والعمل المنجز جزء من أنظمة الدعم الفني في محتوى الوحدة. بعض تذاكرك ما فيها ملاحظات حل لسا."
+      },
+      "exercises": [
+        "IT-EX3"
+      ]
+    },
+    {
+      "id": "R4",
+      "criterion": "B.P4",
+      "skill": "monitoring",
+      "en": "Measure the slow PC's performance with the performance monitor.",
+      "ar": "قياس أداء الجهاز البطيء باستخدام أداة مراقبة الأداء.",
+      "check": {
+        "type": "action_present",
+        "action": "run_performance_monitor",
+        "task": "T6"
+      },
+      "query": "monitor system performance monitoring software against client requirements",
+      "fallback": {
+        "en": "Pass criterion B.P4 asks you to monitor the performance of the IT system against the client's requirements. Your log has no performance measurement for the slow PC.",
+        "ar": "المعيار B.P4 يطلب مراقبة أداء النظام مقارنة بمتطلبات العميل. سجلك ما فيه قياس لأداء الجهاز البطيء."
+      },
+      "exercises": [
+        "IT-EX4"
+      ]
+    },
+    {
+      "id": "R5",
+      "criterion": "B.P4",
+      "skill": "monitoring",
+      "en": "Relate the measured boot time to the client requirement of under 60 seconds.",
+      "ar": "ربط وقت الإقلاع المقاس بمتطلب العميل (أقل من 60 ثانية).",
+      "check": {
+        "type": "nli",
+        "task": "T6",
+        "mode": "any",
+        "hypotheses": [
+          {
+            "en": "The boot time is longer than the 60 second requirement.",
+            "ar": "وقت تشغيل الجهاز أطول من 60 ثانية المطلوبة."
+          },
+          {
+            "en": "The computer takes more than 60 seconds to start.",
+            "ar": "الجهاز يحتاج أكثر من 60 ثانية حتى يشتغل."
+          }
+        ]
+      },
+      "query": "monitor performance against the client's requirements",
+      "fallback": {
+        "en": "B.P4 is about monitoring performance against the client's requirements. Compare the number you measured with the client requirement CR1 in your own words.",
+        "ar": "المعيار B.P4 عن مراقبة الأداء مقارنة بمتطلبات العميل. قارن الرقم اللي قسته بمتطلب العميل CR1 بكلماتك."
+      },
+      "exercises": [
+        "IT-EX4"
+      ]
+    },
+    {
+      "id": "R6",
+      "criterion": "B.M2",
+      "skill": "ticket_management",
+      "en": "Record an issue description for every ticket.",
+      "ar": "تسجيل وصف المشكلة لكل تذكرة.",
+      "check": {
+        "type": "records_present",
+        "field": "issue_description",
+        "min_tasks": 6
+      },
+      "query": "recording information about the issue fault description symptoms",
+      "fallback": {
+        "en": "Pearson's Merit guidance asks learners to record each issue or fault correctly. Some tickets have no issue description.",
+        "ar": "إرشادات Pearson لمستوى Merit تطلب تسجيل كل مشكلة أو عطل بشكل صحيح. بعض التذاكر ما فيها وصف للمشكلة."
+      },
+      "exercises": [
+        "IT-EX3"
+      ]
+    },
+    {
+      "id": "R7",
+      "criterion": "B.M2",
+      "skill": "ticket_management",
+      "en": "Assign a severity and a priority to every ticket that matches its impact (within one level).",
+      "ar": "تحديد الخطورة والأولوية لكل تذكرة بما يتناسب مع أثرها (بفرق مستوى واحد كحد أقصى).",
+      "check": {
+        "type": "scaled_records",
+        "fields": {
+          "severity": "severity_scale",
+          "priority": "priority_scale"
+        },
+        "tolerance": 1,
+        "min_tasks": 6
+      },
+      "query": "assigning a severity and priority to the request support ticket",
+      "fallback": {
+        "en": "The unit content describes issue and fault management as raising a ticket and assigning a severity and priority to the request. Think about how many people each problem affects and how urgent it is.",
+        "ar": "محتوى الوحدة يصف إدارة المشاكل بفتح تذكرة وتحديد خطورتها وأولويتها. فكّر كم شخص بتأثر فيه المشكلة وقديش هي مستعجلة."
+      },
+      "hints": [
+        {
+          "en": "Does the problem stop one person or the whole office from working?",
+          "ar": "المشكلة بتوقف شخص واحد عن الشغل ولا المكتب كله؟"
+        },
+        {
+          "en": "Can the work wait until tomorrow, or is data at risk now?",
+          "ar": "الشغل بيقدر يستنى لبكرة، ولا في بيانات معرضة للخطر هلأ؟"
+        }
+      ],
+      "exercises": [
+        "IT-EX5"
+      ]
+    },
+    {
+      "id": "R8",
+      "criterion": "B.M2",
+      "skill": "professional_behaviour",
+      "en": "Confirm the fix with the user on at least four tickets.",
+      "ar": "التأكد من المستخدم بعد الحل في أربع تذاكر على الأقل.",
+      "check": {
+        "type": "action_count",
+        "action": "confirm_with_user",
+        "min_tasks": 4
+      },
+      "query": "communicating with users communicating the status of requests professionalism",
+      "fallback": {
+        "en": "Communicating the status of requests to users is part of the support process in the unit content, and the Merit guidance mentions professional behaviour. Check which tickets you closed without telling the user.",
+        "ar": "إبلاغ المستخدم بحالة طلبه جزء من عملية الدعم في محتوى الوحدة، وإرشادات Merit تذكر السلوك المهني. راجع التذاكر اللي سكرتها بدون ما تبلغ المستخدم."
+      },
+      "exercises": [
+        "IT-EX6"
+      ]
+    },
+    {
+      "id": "R9",
+      "criterion": "B.M2",
+      "skill": "monitoring",
+      "en": "Explain the cause of the slow PC using the monitoring results.",
+      "ar": "شرح سبب بطء الجهاز اعتمادًا على نتائج المراقبة.",
+      "check": {
+        "type": "nli",
+        "task": "T6",
+        "mode": "any",
+        "hypotheses": [
+          {
+            "en": "The PC was slow because many programs run at startup.",
+            "ar": "الجهاز بطيء لأن برامج كثيرة تشتغل عند بدء التشغيل."
+          },
+          {
+            "en": "The PC was slow because the memory was almost full.",
+            "ar": "الجهاز بطيء لأن الذاكرة كانت شبه ممتلئة."
+          }
+        ]
+      },
+      "query": "identifying bottlenecks memory management system monitoring",
+      "fallback": {
+        "en": "The unit content talks about identifying bottlenecks when checking performance. Use the numbers from your performance monitor to say what was slowing the PC down.",
+        "ar": "محتوى الوحدة يتكلم عن اكتشاف الاختناقات عند فحص الأداء. استخدم أرقام أداة المراقبة لتشرح شو اللي كان مبطّئ الجهاز."
+      },
+      "exercises": [
+        "IT-EX4"
+      ]
+    },
+    {
+      "id": "R10",
+      "criterion": "B.D2",
+      "skill": "optimisation",
+      "en": "After optimising, measure again and reach a boot time under 60 seconds.",
+      "ar": "بعد التحسين، القياس مرة ثانية والوصول لوقت إقلاع أقل من 60 ثانية.",
+      "check": {
+        "type": "all_of",
+        "checks": [
+          {
+            "type": "action_after",
+            "action": "run_performance_monitor",
+            "after": [
+              "disable_startup_apps",
+              "install_ram_upgrade"
+            ],
+            "task": "T6"
+          },
+          {
+            "type": "record_number",
+            "field": "boot_time_after",
+            "task": "T6",
+            "compare": "lt",
+            "value": 60
+          }
+        ]
+      },
+      "query": "optimise the system's performance improving system performance techniques",
+      "fallback": {
+        "en": "Pearson's Distinction guidance asks learners to optimise the system based on their findings and show how it improves performance. Your log needs a second measurement after the changes.",
+        "ar": "إرشادات Pearson لمستوى Distinction تطلب تحسين النظام بناءً على النتائج وإثبات أثر التحسين. سجلك يحتاج قياس ثاني بعد التعديلات."
+      },
+      "exercises": [
+        "IT-EX7"
+      ]
+    },
+    {
+      "id": "R11",
+      "criterion": "B.D2",
+      "skill": "optimisation",
+      "en": "Explain how each optimisation improves performance.",
+      "ar": "شرح كيف يحسّن كل إجراء أداء الجهاز.",
+      "check": {
+        "type": "nli",
+        "task": "T6",
+        "mode": "all",
+        "hypotheses": [
+          {
+            "en": "Disabling startup programs makes the computer start faster.",
+            "ar": "إيقاف برامج بدء التشغيل يجعل الجهاز يشتغل أسرع."
+          },
+          {
+            "en": "Adding more RAM reduces memory usage.",
+            "ar": "إضافة ذاكرة RAM تقلل استهلاك الذاكرة."
+          }
+        ]
+      },
+      "query": "detailed evidence of the optimisation and how it is intended to improve performance",
+      "fallback": {
+        "en": "For Distinction, Pearson's guidance asks for detailed evidence of the optimisation and how it is intended to improve performance. Explain the effect of each change you made.",
+        "ar": "لمستوى Distinction، إرشادات Pearson تطلب دليلًا مفصلًا على التحسين وكيف يُتوقع أن يحسّن الأداء. اشرح أثر كل تعديل عملته."
+      },
+      "exercises": [
+        "IT-EX7"
+      ]
+    },
+    {
+      "id": "R12",
+      "criterion": "B.D2",
+      "skill": "professional_behaviour",
+      "en": "Write an activity plan before starting the first ticket.",
+      "ar": "كتابة خطة عمل قبل البدء بأول تذكرة.",
+      "check": {
+        "type": "action_before_any_task",
+        "action": "write_activity_plan"
+      },
+      "query": "time management planning prepare an activity plan before starting",
+      "fallback": {
+        "en": "Pearson's Distinction guidance gives preparing an activity plan before starting as an example of effective time management.",
+        "ar": "إرشادات Pearson لمستوى Distinction تذكر تحضير خطة عمل قبل البدء كمثال على إدارة الوقت بفعالية."
+      },
+      "exercises": [
+        "IT-EX6"
+      ]
+    },
+    {
+      "id": "R13",
+      "criterion": "B.D2",
+      "skill": "professional_behaviour",
+      "en": "Collect user satisfaction feedback on at least three tickets.",
+      "ar": "جمع رأي المستخدم في الحل لثلاث تذاكر على الأقل.",
+      "check": {
+        "type": "action_count",
+        "action": "collect_user_feedback",
+        "min_tasks": 3
+      },
+      "query": "customer satisfaction feedback from users reviewing outcomes",
+      "fallback": {
+        "en": "Collecting feedback on users' satisfaction is given in the Distinction guidance as an example of effective behaviour.",
+        "ar": "جمع رأي المستخدمين ورضاهم مذكور في إرشادات Distinction كمثال على السلوك الفعّال."
+      },
+      "exercises": [
+        "IT-EX6"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "IT-EX1",
+      "skill": "support_activities",
+      "en": "Replay a ticket you did not finish and complete every step.",
+      "ar": "أعد تذكرة ما خلصتها ونفّذ كل خطواتها."
+    },
+    {
+      "id": "IT-EX2",
+      "skill": "safe_working",
+      "en": "Safety drill: upgrade the RAM in a second PC following the safe order of steps.",
+      "ar": "تمرين سلامة: ركّب RAM لجهاز ثاني بالترتيب الآمن للخطوات."
+    },
+    {
+      "id": "IT-EX3",
+      "skill": "ticket_management",
+      "en": "Write the issue description and resolution notes for three sample tickets.",
+      "ar": "اكتب وصف المشكلة وملاحظات الحل لثلاث تذاكر تدريبية."
+    },
+    {
+      "id": "IT-EX4",
+      "skill": "monitoring",
+      "en": "Read three performance reports and say which client requirement each one breaks.",
+      "ar": "اقرأ ثلاث تقارير أداء وحدد أي متطلب عميل بخالفه كل تقرير."
+    },
+    {
+      "id": "IT-EX5",
+      "skill": "ticket_management",
+      "en": "Triage drill: sort eight new tickets by severity and priority.",
+      "ar": "تمرين فرز: رتّب ثماني تذاكر جديدة حسب الخطورة والأولوية."
+    },
+    {
+      "id": "IT-EX6",
+      "skill": "professional_behaviour",
+      "en": "Plan a short shift, then close two tickets with user confirmation and feedback.",
+      "ar": "خطط لمناوبة قصيرة، وسكّر تذكرتين مع تأكيد المستخدم وأخذ رأيه."
+    },
+    {
+      "id": "IT-EX7",
+      "skill": "optimisation",
+      "en": "Optimise a second slow PC with different numbers and explain each change.",
+      "ar": "حسّن جهاز بطيء ثاني بأرقام مختلفة واشرح كل تعديل."
+    }
+  ]
+}

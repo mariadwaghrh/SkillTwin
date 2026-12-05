@@ -1,0 +1,131 @@
+{
+ "unit_id": "it_u4",
+ "log": [
+  {
+   "type": "action",
+   "task": "NET1",
+   "name": "connect"
+  },
+  {
+   "type": "record",
+   "task": "NET1",
+   "name": "topology",
+   "value": [
+    [
+     "Router",
+     "Switch"
+    ],
+    [
+     "Switch",
+     "Server"
+    ],
+    [
+     "Switch",
+     "PC1"
+    ],
+    [
+     "Switch",
+     "PC2"
+    ],
+    [
+     "Switch",
+     "Printer"
+    ]
+   ]
+  },
+  {
+   "type": "claim",
+   "task": "NET1",
+   "text": "I connected every computer and the printer to the switch, because the switch connects the computers in the office network. The router connects the office network to the internet."
+  },
+  {
+   "type": "action",
+   "task": "NET2",
+   "name": "configure_ip"
+  },
+  {
+   "type": "record",
+   "task": "NET2",
+   "name": "ip_addresses",
+   "value": {
+    "Router": "192.168.1.1",
+    "Server": "192.168.1.10",
+    "PC1": "192.168.1.21",
+    "PC2": "192.168.1.22",
+    "Printer": "192.168.1.30"
+   }
+  },
+  {
+   "type": "record",
+   "task": "NET2",
+   "name": "gateway",
+   "value": "192.168.1.1"
+  },
+  {
+   "type": "claim",
+   "task": "NET2",
+   "text": "كل جهاز إله عنوان IP خاص فيه وغير مكرر، وكلهم بنفس الشبكة 192.168.1 عشان يقدروا يتواصلوا."
+  },
+  {
+   "type": "action",
+   "task": "NET3",
+   "name": "ipconfig"
+  },
+  {
+   "type": "action",
+   "task": "NET3",
+   "name": "ping"
+  },
+  {
+   "type": "record",
+   "task": "NET3",
+   "name": "ping_results",
+   "value": {
+    "PC1->Server": "success",
+    "PC2->Server": "success",
+    "PC1->PC2": "success",
+    "PC1->Router": "success"
+   }
+  },
+  {
+   "type": "action",
+   "task": "NET4",
+   "name": "enable_firewall"
+  },
+  {
+   "type": "action",
+   "task": "NET4",
+   "name": "set_admin_password"
+  },
+  {
+   "type": "action",
+   "task": "NET4",
+   "name": "create_user_accounts"
+  },
+  {
+   "type": "action",
+   "task": "NET4",
+   "name": "set_folder_permissions"
+  },
+  {
+   "type": "claim",
+   "task": "NET4",
+   "text": "I turned on the firewall because it blocks unauthorised access to the network, and I changed the default admin password so other people cannot change the network settings."
+  },
+  {
+   "type": "claim",
+   "task": "NET4",
+   "text": "Only the accounts team can open the accounts folder, so each user gets only the access they need."
+  },
+  {
+   "type": "action",
+   "task": "NET5",
+   "name": "collect_user_feedback"
+  },
+  {
+   "type": "claim",
+   "task": "NET5",
+   "text": "The manager wants to use laptops in the meeting room. Adding a wireless access point would let laptops connect to the network."
+  }
+ ]
+}
