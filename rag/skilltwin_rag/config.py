@@ -28,14 +28,14 @@ _load_dotenv()
 
 # --- Generation (feedback writer) -------------------------------------------
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 GEMINI_BASE = os.getenv("GEMINI_BASE", "https://generativelanguage.googleapis.com/v1beta")
 
 # --- Embeddings -------------------------------------------------------------
-# "gemini" uses the API, "local" uses sentence-transformers on CPU, "auto" picks
-# gemini when a key is set and local otherwise. The index remembers which one
-# built it, and retrieval always embeds queries with the same backend.
-EMBED_BACKEND = os.getenv("EMBED_BACKEND", "auto")
+# "local" (default) uses a multilingual sentence-transformers model on CPU; "gemini" uses the
+# API; "auto" picks gemini when a key is set. The index remembers which one built it, and
+# retrieval always embeds queries with the same backend. Gemini is used for writing feedback.
+EMBED_BACKEND = os.getenv("EMBED_BACKEND", "local")
 GEMINI_EMBED_MODEL = os.getenv("GEMINI_EMBED_MODEL", "gemini-embedding-001")
 # What to use when Gemini embeddings fail: "local" (multilingual model, ~0.5 GB RAM) or
 # "lexical" (keyword search only, no model). start.sh picks "lexical" on Replit.

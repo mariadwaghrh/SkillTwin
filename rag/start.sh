@@ -26,11 +26,5 @@ if ! python -c "import torch" 2>/dev/null; then
 fi
 pip install --quiet -r requirements.txt
 
-# With a Gemini key, embed with Gemini so the local embedding model is never loaded (saves RAM),
-# and fall back to keyword search (no model) if the API fails.
-if [ -n "$GEMINI_API_KEY" ] && [ -z "$EMBED_BACKEND" ]; then
-  export EMBED_BACKEND=gemini
-  export EMBED_FALLBACK=${EMBED_FALLBACK:-lexical}
-fi
 
 exec python -m uvicorn skilltwin_rag.api:app --host 0.0.0.0 --port "${ENGINE_PORT:-${PORT:-8000}}"
