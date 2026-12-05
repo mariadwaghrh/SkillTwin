@@ -10,3 +10,6 @@ __pycache__/
 data/cache/
 data/kb/index_*.npy
 data/kb/index_*.json
+
+# local virtual environment (start.sh)
+.venv/
