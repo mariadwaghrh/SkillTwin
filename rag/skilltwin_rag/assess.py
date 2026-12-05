@@ -365,8 +365,12 @@ def _check_nli(chk: dict, log: list[dict]) -> dict:
     results = []
     for h in hyps:
         query = h.get("en") if isinstance(h, dict) else h
-        premises = _claim_premises(log, task, query)
-        r = nli.check(h, premises, precedence="entailment")
+        try:
+            premises = _claim_premises(log, task, query)
+            r = nli.check(h, premises, precedence="entailment")
+        except Exception as exc:  # verifier unavailable: never guess, hand it to the teacher
+            return {"method": "nli", "status": PARTIAL, "evidence": base_ev, "needs_teacher_review": True,
+                    "details": {"reason": f"verifier unavailable ({str(exc)[:60]})"}}
         results.append(r)
     statuses = [r["status"] for r in results]
     if mode == "any":

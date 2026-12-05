@@ -277,7 +277,10 @@ def feedback_for(unit_id: str, report: dict, log: list[dict], requirement_id: st
     except Exception as exc:  # no key, network error or rate limit: the reviewed template still works
         return {**fallback, "reason": f"generation unavailable ({str(exc)[:80]})"}
 
-    checked = guard(gen.get("sentences", [])[:4], bundle, unit, log)
+    try:
+        checked = guard(gen.get("sentences", [])[:4], bundle, unit, log)
+    except Exception as exc:  # if the guardrail cannot run, nothing generated is released
+        return {**fallback, "reason": f"verification unavailable ({str(exc)[:60]})"}
     released = bool(checked) and all(c["status"] == "VERIFIED" for c in checked)
     out = {**base, "guardrail": {"sentences": checked, "released": released,
                                  "thresholds": {"tau_e": config.TAU_ENTAIL, "tau_c": config.TAU_CONTRA}}}
