@@ -28,12 +28,18 @@ def build_index(backend: str | None = None) -> dict:
     info = {"backend": backend, "model": model_name(backend), "dim": int(vecs.shape[1]),
             "ids": [c["id"] for c in chunks]}
     meta.write_text(json.dumps(info), encoding="utf-8")
-    _load.cache_clear()
+    _load_index.cache_clear()
     return info
 
 
-@lru_cache(maxsize=2)
 def _load(backend: str):
+    from .nli import LOAD_LOCK
+    with LOAD_LOCK:
+        return _load_index(backend)
+
+
+@lru_cache(maxsize=2)
+def _load_index(backend: str):
     npy, meta = _paths(backend)
     if not npy.exists():
         build_index(backend)

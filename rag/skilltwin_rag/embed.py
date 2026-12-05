@@ -24,9 +24,15 @@ def _normalise(v: np.ndarray) -> np.ndarray:
 
 
 @lru_cache(maxsize=1)
-def _local_model():
+def _load_local_model():
     from sentence_transformers import SentenceTransformer
     return SentenceTransformer(config.LOCAL_EMBED_MODEL, device="cpu")
+
+
+def _local_model():
+    from .nli import LOAD_LOCK  # one lock for all model loading
+    with LOAD_LOCK:
+        return _load_local_model()
 
 
 def _gemini_embed(texts: list[str], task: str) -> np.ndarray:

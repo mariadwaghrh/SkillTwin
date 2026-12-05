@@ -10,15 +10,24 @@ confidence scores. Scores are aggregated over the candidate premises with max, t
 from __future__ import annotations
 
 import re
+import threading
 from functools import lru_cache
 
 from . import config
 
 EXPECTED_LABELS = {"entailment", "neutral", "contradiction"}
+# Model loading is not thread-safe (the API warms up in a background thread while requests can
+# already arrive), so every load goes through this lock.
+LOAD_LOCK = threading.RLock()
+
+
+def _model():
+    with LOAD_LOCK:
+        return _load_model()
 
 
 @lru_cache(maxsize=1)
-def _model():
+def _load_model():
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
