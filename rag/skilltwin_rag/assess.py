@@ -467,8 +467,9 @@ def assess(unit_id: str, log: list[dict], audience: str = "student") -> dict:
         "unit_id": unit_id, "unit_title": unit["unit_title"], "learning_aim": unit["learning_aim"],
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "practice_level": practice_level,
-        "practice_level_note": {"en": "Practice level for learning aim B only, calculated by the BTEC rule. Not an official BTEC grade.",
-                                "ar": "مستوى تدريبي لهدف التعلم B فقط، محسوب بقاعدة BTEC. ليس علامة BTEC رسمية."},
+        "practice_level_note": {
+            "en": f"Practice level for learning aim {unit['learning_aim']} only, calculated by the BTEC rule. Not an official BTEC grade.",
+            "ar": f"مستوى تدريبي لهدف التعلم {unit['learning_aim']} فقط، محسوب بقاعدة BTEC. ليس علامة BTEC رسمية."},
         "criteria": criteria, "requirements": reqs, "skills": skills,
         "recommended_exercises": [ex_by_id[x] for x in rec_ids if x in ex_by_id],
         "integrity": {"quotes_verified": not bad, "bad_quotes": bad},
