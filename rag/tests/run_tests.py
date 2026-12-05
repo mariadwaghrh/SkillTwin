@@ -53,6 +53,17 @@ for name, (level, req_status) in EXPECT.items():
     check(f"{name}: evidence ids exist", all(ev["log_id"] in log and ev["text"] == line_text(log[ev["log_id"]])
                                             for r in rep["requirements"] for ev in r["evidence"]))
 
+# An attempt with no written explanations must not crash the NLI checks.
+no_claims = [{"type": "action", "task": "NET1", "name": "connect"},
+             {"type": "record", "task": "NET1", "name": "topology", "value": [["Router", "Switch"]]}]
+try:
+    rep = assess("it_u4", no_claims)
+    nli_reqs = [r for r in rep["requirements"] if r["method"] == "nli"]
+    check("attempt without claims: NLI requirements are PARTIAL, no crash",
+          rep["practice_level"] == "U" and all(r["status"] == "PARTIAL" for r in nli_reqs))
+except Exception as exc:
+    check("attempt without claims: NLI requirements are PARTIAL, no crash", False, repr(exc))
+
 # Student view never reveals expected answers.
 ex = example("bus_mistakes")
 student = assess("bus_u3", ex["log"], audience="student")
