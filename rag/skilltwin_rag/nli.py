@@ -96,7 +96,8 @@ def check(hypothesis: str | dict, premises: list[dict], precedence: str = "contr
     each max, and every pair's scores.
     """
     if not premises:
-        return {"status": "PARTIAL", "E": 0.0, "C": 0.0, "best_entail": None, "best_contra": None,
+        return {"status": "PARTIAL", "conflict": False, "precedence": precedence, "E": 0.0, "C": 0.0,
+                "best_entail": None, "best_contra": None,
                 "pairs": [], "thresholds": {"tau_e": config.TAU_ENTAIL, "tau_c": config.TAU_CONTRA}}
     if isinstance(hypothesis, str):
         hyp_for = lambda text: hypothesis
