@@ -15,6 +15,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import time
 
 import requests
 
@@ -50,7 +51,12 @@ def nli_text(e: dict, labels: dict | None = None) -> str:
     t = e.get("type")
     name = labels.get(e.get("name", ""), e.get("name", "").replace("_", " "))
     if t == "claim":
-        return e.get("text", "")
+        # The student writes in the first person; feedback addresses them as "you".
+        text = e.get("text", "")
+        for a, b in ((r"\bI am\b", "you are"), (r"\bI'm\b", "you are"), (r"\bI\b", "you"),
+                     (r"\bmy\b", "your"), (r"\bme\b", "you"), (r"\bmyself\b", "yourself")):
+            text = re.sub(a, b, text)
+        return text[:1].upper() + text[1:]
     if t == "record":
         v = e.get("value")
         if isinstance(v, list):
@@ -63,8 +69,8 @@ def nli_text(e: dict, labels: dict | None = None) -> str:
     return f"You did the step: {name}."
 
 
-_META = re.compile(r"^(?:your|the)\s+(?:action\s+)?(?:log|record|records|work)\s+(?:shows|says|indicates)(?:\s+that)?\s+",
-                   re.IGNORECASE)
+_META = re.compile(r"^(?:(?:your|the)\s+(?:action\s+)?(?:log|record|records|work)\s+(?:shows|says|indicates)(?:\s+that)?"
+                   r"|you\s+(?:recorded|wrote|said|noted|stated)\s+that)\s+", re.IGNORECASE)
 
 
 def _claim_core(sentence: str) -> str:
@@ -122,13 +128,18 @@ def gather_sources(unit_id: str, req: dict, rep_req: dict, log: list[dict], leve
 
 # ----------------------------------------------------------------------------- generation
 _SYSTEM = (
-    "You are a BTEC tutor giving formative feedback inside a practice simulator. "
-    "Use ONLY the numbered sources given to you. Write 2 to 4 short sentences. "
-    "Each sentence must be a plain factual statement that a source states directly "
-    "(for example 'The unit content lists ...', 'Your log shows ...', 'Pass guidance asks for ...'). "
-    "Cite one or more tags for every sentence. Do not give the final answer, do not calculate "
-    "values for the student, do not write their explanation for them, and do not mention grades. "
-    "Give both an English sentence and its faithful Arabic translation."
+    "You are a BTEC tutor giving formative feedback to a 16-year-old student inside a practice "
+    "simulator. Use ONLY the numbered sources given to you. Write 2 or 3 short sentences: "
+    "(1) what the official unit expects, stated as a fact from an S source, e.g. 'The unit "
+    "content includes calculating the break-even point using the break-even formula.'; "
+    "(2) what the student's own log shows, addressed as 'you', from an L or F source, e.g. "
+    "'You recorded a break-even point of 120 cups per month.'; "
+    "(3) optionally one more fact from a source that helps the student find the gap themselves. "
+    "Rules: every sentence must be a plain factual statement that its cited source states directly; "
+    "no instructions, questions or advice; never use variable names such as break_even_units "
+    "(say 'your break-even point'); do not give the correct answer, do not calculate values, "
+    "do not write the student's explanation, and do not mention grades. "
+    "For each sentence also give a faithful translation in natural Modern Standard Arabic."
 )
 
 
@@ -157,10 +168,19 @@ def call_gemini(system: str, user: str) -> dict:
         "systemInstruction": {"parts": [{"text": system}]},
         "contents": [{"role": "user", "parts": [{"text": user}]}],
         "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json",
-                             "responseSchema": schema, "thinkingConfig": {"thinkingBudget": 0}},
+                             "responseSchema": schema},
     }
-    r = requests.post(url, json=body, headers={"x-goog-api-key": config.GEMINI_API_KEY}, timeout=60)
-    r.raise_for_status()
+    for attempt in range(2):  # one retry for rate limits, server errors and timeouts
+        try:
+            r = requests.post(url, json=body, headers={"x-goog-api-key": config.GEMINI_API_KEY}, timeout=45)
+            if r.status_code in (429, 500, 503) and attempt == 0:
+                time.sleep(3)
+                continue
+            r.raise_for_status()
+            break
+        except requests.Timeout:
+            if attempt == 1:
+                raise
     text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
     return json.loads(text)
 
@@ -220,7 +240,11 @@ def guard(sentences: list[dict], bundle: dict, unit: dict, log: list[dict]) -> l
                     for p in _passages(src["text"], src["kind"])]
         premises += [{"tag": t, "text": x} for t, x in bundle["facts"].items()]
         premises += [{"tag": t, "text": x} for t, x in bundle["lines_nli"].items()]
+        if len(bundle["lines_nli"]) > 1:  # a sentence may summarise several log lines at once
+            premises.append({"tag": "L*", "text": " ".join(bundle["lines_nli"].values())})
         contra = set(tags) | (set(bundle["sources"]) if any(t in bundle["sources"] for t in tags) else set())
+        if any(t in bundle["lines"] for t in tags):
+            contra.add("L*")
         v = (verify_sentence(_claim_core(en), premises, contra) if not problems
              else {"status": "BLOCKED", "E": None, "C": None})
         if v["status"] != "VERIFIED" and not problems:
