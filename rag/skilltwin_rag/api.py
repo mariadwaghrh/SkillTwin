@@ -5,12 +5,15 @@ Docs: http://localhost:8000/docs
 """
 from __future__ import annotations
 
+import json
 import threading
 from collections import Counter, defaultdict
+from pathlib import Path
 from typing import Any, Literal
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
 from . import config, nli
@@ -82,6 +85,22 @@ def _unit_or_404(unit_id: str) -> dict:
         return load_unit(unit_id)
     except KeyError:
         raise HTTPException(404, f"unknown unit {unit_id}")
+
+
+@app.get("/", include_in_schema=False)
+@app.get("/demo", include_in_schema=False)
+def demo():
+    """A small page to try the engine with the sample logs."""
+    return HTMLResponse((Path(__file__).parent / "demo.html").read_text(encoding="utf-8"))
+
+
+@app.get("/examples")
+def examples():
+    """Sample Action Logs (data/examples) for trying the API."""
+    out = {}
+    for p in sorted((config.DATA / "examples").glob("*.json")):
+        out[p.stem] = json.loads(p.read_text(encoding="utf-8"))
+    return out
 
 
 @app.get("/health")

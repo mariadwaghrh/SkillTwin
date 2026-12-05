@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillTwin – تجربة المحرك</title>
+<style>
+  :root { --blue:#1D4ED8; --line:#e2e8f0; --muted:#64748b; --ok:#15803d; --part:#b45309; --bad:#b91c1c; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, "Segoe UI", Tahoma, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+  header { background: #fff; border-bottom: 1px solid var(--line); padding: 14px 24px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  header h1 { font-size: 18px; margin: 0 12px 0 0; color: var(--blue); }
+  select, button { font: inherit; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  button.primary { background: var(--blue); color: #fff; border-color: var(--blue); cursor: pointer; }
+  button:disabled { opacity: .6; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 16px; padding: 16px 24px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  h2 { font-size: 15px; margin: 0 0 10px; }
+  .log { font-family: ui-monospace, Consolas, monospace; font-size: 12px; direction: ltr; text-align: left; max-height: 70vh; overflow: auto; }
+  .log div { padding: 3px 0; border-bottom: 1px solid #f1f5f9; overflow-wrap: anywhere; }
+  .log .id { color: var(--muted); display: inline-block; width: 34px; }
+  .log .hl { background: #fef3c7; }
+  .level { font-size: 40px; font-weight: 600; color: var(--blue); }
+  .muted { color: var(--muted); font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  td, th { border-bottom: 1px solid var(--line); padding: 7px 6px; vertical-align: top; text-align: right; }
+  .st { font-weight: 600; font-size: 12px; direction: ltr; }
+  .VERIFIED { color: var(--ok); } .PARTIAL { color: var(--part); } .CONTRADICTED { color: var(--bad); }
+  .ev { overflow-wrap: anywhere; font-family: ui-monospace, Consolas, monospace; font-size: 11px; color: #334155; direction: ltr; text-align: left; cursor: pointer; }
+  .skills span { display: inline-block; margin: 3px; padding: 4px 10px; border-radius: 999px; font-size: 12px; background: #f1f5f9; }
+  .fb { border-right: 3px solid var(--blue); padding: 8px 12px; margin: 8px 0; background: #f8fafc; }
+  .tag { font-size: 11px; color: var(--muted); }
+  @media (max-width: 900px) { main { grid-template-columns: minmax(0, 1fr); padding: 12px; } header { padding: 12px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>SkillTwin – تجربة محرك التقييم</h1>
+  <label>سجل طالب تجريبي: <select id="ex"></select></label>
+  <label>لغة الملاحظات: <select id="lang"><option value="ar">عربي</option><option value="en">English</option></select></label>
+  <button class="primary" id="run">قيّم السجل</button>
+  <span class="muted" id="status"></span>
+</header>
+<main>
+  <section class="card"><h2>سجل أفعال الطالب (Action Log)</h2><div class="log" id="log"></div></section>
+  <section>
+    <div class="card" id="summary"><span class="muted">اختاري سجل واكبسي "قيّم السجل". أول مرة بتاخذ حوالي دقيقة لتحميل الموديلات.</span></div>
+    <div class="card" style="margin-top:16px"><h2>المتطلبات والأدلة</h2><div id="reqs"></div></div>
+    <div class="card" style="margin-top:16px"><h2>التغذية الراجعة (بعد فحص الحارس)</h2><div id="fb" class="muted">—</div></div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let examples = {};
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+function lineText(e) {
+  const t = e.task ? `[${e.task}] ` : "";
+  if (e.type === "claim") return e.text;
+  if (e.type === "record") return `${t}${e.name} = ${JSON.stringify(e.value)}`;
+  if (e.type === "hint") return `${t}hint used: ${e.name} #${e.value}`;
+  return `${t}action: ${e.name}`;
+}
+function showLog(log, highlight = []) {
+  $("log").innerHTML = log.map((e, i) => {
+    const id = e.id || `L${i + 1}`;
+    return `<div id="row-${id}" class="${highlight.includes(id) ? "hl" : ""}"><span class="id">${id}</span>${esc(lineText(e))}</div>`;
+  }).join("");
+}
+function focusLines(ids) {
+  showLog(examples[$("ex").value].log, ids);
+  const el = document.getElementById(`row-${ids[0]}`);
+  if (el) el.scrollIntoView({block: "center", behavior: "smooth"});
+}
+async function load() {
+  examples = await (await fetch("/examples")).json();
+  $("ex").innerHTML = Object.entries(examples).map(([k, v]) => `<option value="${k}">${k} (${v.unit_id})</option>`).join("");
+  showLog(examples[$("ex").value].log);
+}
+$("ex").onchange = () => showLog(examples[$("ex").value].log);
+$("run").onclick = async () => {
+  const ex = examples[$("ex").value], lang = $("lang").value;
+  $("run").disabled = true; $("status").textContent = "جاري التقييم…"; $("fb").textContent = "…";
+  try {
+    const t0 = performance.now();
+    const rep = await (await fetch("/assess", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({unit_id: ex.unit_id, log: ex.log, audience: "teacher"})})).json();
+    $("summary").innerHTML = `<div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+      <div><div class="muted">المستوى التدريبي</div><div class="level">${rep.practice_level}</div></div>
+      <div style="flex:1"><div><b>${esc(rep.unit_title)}</b> · هدف التعلم ${rep.learning_aim}</div>
+      <div class="muted">${esc(rep.practice_level_note.ar)}</div>
+      <div class="muted">الاقتباسات مطابقة للسجل حرفيًا: ${rep.integrity.quotes_verified ? "نعم ✓" : "لا ✗"}</div></div></div>
+      <div class="skills" style="margin-top:10px">${rep.skills.map(s => `<span>${esc(s.name.ar)}: <b class="${s.label === "strong" ? "VERIFIED" : s.label === "developing" ? "PARTIAL" : "CONTRADICTED"}">${esc(s.label_text.ar)}</b></span>`).join("")}</div>
+      <div style="margin-top:10px">${Object.entries(rep.criteria).map(([k, c]) => `<span class="st ${c.status}" title="${esc(c.official_text)}">${k}: ${c.status}</span>`).join(" · ")}</div>`;
+    $("reqs").innerHTML = `<table><tr><th>#</th><th>المتطلب</th><th>الطريقة</th><th>الحالة</th><th>الدليل من السجل</th></tr>${
+      rep.requirements.map(q => `<tr><td>${q.id}<div class="tag">${q.criterion}</div></td><td>${esc(q.description.ar)}${q.needs_teacher_review ? '<div class="tag">⚑ يحتاج مراجعة المعلم</div>' : ""}${q.hints_used ? `<div class="tag">استخدم ${q.hints_used} تلميح</div>` : ""}</td>
+      <td class="tag">${q.method}</td><td class="st ${q.status}">${q.status}</td>
+      <td>${q.evidence.slice(0, 3).map(e => `<div class="ev" onclick='focusLines(["${e.log_id}"])'>${e.log_id}: ${esc(e.text.slice(0, 90))}</div>`).join("")}</td></tr>`).join("")}</table>`;
+    $("status").textContent = `التقييم: ${((performance.now() - t0) / 1000).toFixed(1)} ث · جاري كتابة الملاحظات…`;
+    const fb = await (await fetch("/feedback", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({unit_id: ex.unit_id, log: ex.log, lang, max_items: 3})})).json();
+    $("fb").innerHTML = fb.items.length ? fb.items.map(i => `<div class="fb">
+      <div class="tag">${i.requirement_id} · ${i.criterion} · <span class="st ${i.status}">${i.status}</span> ·
+        ${i.origin === "generated_verified" ? "مولّد ومتحقق منه ✓" : "شرح جاهز معتمد" + (i.reason ? ` (${esc(i.reason)})` : "")}</div>
+      <div style="margin:6px 0">${esc(i.text)}</div>
+      ${i.hints.length ? `<div class="tag">تلميح: ${esc(i.hints[0])}</div>` : ""}
+      ${i.exercises.length ? `<div class="tag">تمرين مقترح: ${esc(i.exercises[0][lang] || i.exercises[0].en)}</div>` : ""}
+      <div class="tag">المصادر: ${i.sources.map(s => `${s.tag} ص${s.page}`).join("، ")}</div></div>`).join("")
+      : '<span class="muted">كل المتطلبات متحققة، ما في ملاحظات.</span>';
+    $("status").textContent = `خلص (${((performance.now() - t0) / 1000).toFixed(1)} ث)`;
+  } catch (err) {
+    $("status").textContent = "خطأ: " + err;
+  } finally { $("run").disabled = false; }
+};
+load();
+</script>
+</body>
+</html>
