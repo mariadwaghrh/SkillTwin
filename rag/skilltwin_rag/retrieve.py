@@ -58,7 +58,7 @@ def available_backend() -> str:
         try:
             build_index("gemini")
         except Exception:
-            return "local"
+            return config.EMBED_FALLBACK
     return backend
 
 
@@ -99,23 +99,39 @@ def _minmax(x: np.ndarray) -> np.ndarray:
 def search_curriculum(query: str, unit_id: str | None = None, kinds: list[str] | None = None,
                       learning_aim: str | None = None, k: int = config.TOP_K,
                       lexical_weight: float = 0.4) -> list[dict]:
-    """Hybrid search: dense similarity (works across Arabic and English) plus BM25 keyword match."""
-    backend = available_backend()
-    vecs, info, chunks = _load(backend)
+    """Hybrid search: dense similarity (works across Arabic and English) plus BM25 keyword match.
+
+    If the embedding model or API is unavailable (no key, network error, rate limit), it falls
+    back to keyword search alone, so the engine keeps working during a demo."""
+    dense = None
+    try:
+        backend = available_backend()
+        if backend == "lexical":
+            raise RuntimeError("lexical only")
+        vecs, info, chunks = _load(backend)
+    except Exception:
+        chunks = load_chunks()
     keep = [i for i, c in enumerate(chunks)
             if (not unit_id or c["unit_id"] == unit_id)
             and (not kinds or c["kind"] in kinds)
             and (not learning_aim or c.get("learning_aim") in (None, learning_aim))]
     if not keep:
         return []
-    q = embed([query], backend, "query")[0]
-    dense = vecs[keep] @ q
+    if "vecs" in locals():
+        try:
+            q = embed([query], backend, "query")[0]
+            dense = vecs[keep] @ q
+        except Exception:
+            dense = None
     lexical = _bm25(query, [chunks[i]["text"] for i in keep])
-    w = lexical_weight if lexical.max() > 0 else 0.0
-    combined = (1 - w) * _minmax(dense) + w * _minmax(lexical)
-    order = np.argsort(-combined)[:k]
+    if dense is None:
+        combined = _minmax(lexical)
+    else:
+        w = lexical_weight if lexical.max() > 0 else 0.0
+        combined = (1 - w) * _minmax(dense) + w * _minmax(lexical)
+    order = np.argsort(-combined, kind="stable")[:k]
     return [{**chunks[keep[i]], "score": round(float(combined[i]), 4),
-             "dense": round(float(dense[i]), 4)} for i in order]
+             "retrieval": "hybrid" if dense is not None else "keyword_fallback"} for i in order]
 
 
 def chunk_by_code(unit_id: str, code: str, kind: str = "criterion") -> dict | None:
@@ -138,9 +154,17 @@ def search_lines(query: str, lines: list[dict], k: int = config.TOP_K) -> list[d
     """Rank a student's log lines (each with 'id' and 'text') by similarity to the query."""
     if not lines:
         return []
-    backend = available_backend()
-    vecs = embed([l["text"] for l in lines], backend, "document")
-    q = embed([query], backend, "query")[0]
-    scores = vecs @ q
+    try:
+        backend = available_backend()
+        if backend == "lexical":
+            raise RuntimeError("lexical only")
+        vecs = embed([l["text"] for l in lines], backend, "document")
+        q = embed([query], backend, "query")[0]
+        scores = vecs @ q
+    except Exception:
+        # Embedding unavailable: keyword match cannot rank Arabic lines against an English query,
+        # so keep more lines (the NLI step still decides), ranked by keywords then recency.
+        scores = _bm25(query, [l["text"] for l in lines]) + np.linspace(0, 1e-3, len(lines))
+        k = max(k, 8)
     order = np.argsort(-scores)[:k]
     return [{**lines[i], "score": round(float(scores[i]), 4)} for i in order]

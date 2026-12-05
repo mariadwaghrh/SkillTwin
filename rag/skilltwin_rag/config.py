@@ -37,6 +37,9 @@ GEMINI_BASE = os.getenv("GEMINI_BASE", "https://generativelanguage.googleapis.co
 # built it, and retrieval always embeds queries with the same backend.
 EMBED_BACKEND = os.getenv("EMBED_BACKEND", "auto")
 GEMINI_EMBED_MODEL = os.getenv("GEMINI_EMBED_MODEL", "gemini-embedding-001")
+# What to use when Gemini embeddings fail: "local" (multilingual model, ~0.5 GB RAM) or
+# "lexical" (keyword search only, no model). start.sh picks "lexical" on Replit.
+EMBED_FALLBACK = os.getenv("EMBED_FALLBACK", "local")
 LOCAL_EMBED_MODEL = os.getenv(
     "LOCAL_EMBED_MODEL", "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 )

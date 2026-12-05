@@ -13,6 +13,7 @@ pip install --quiet -r requirements.txt
 # With a Gemini key, embed with Gemini so the local embedding model is never loaded (saves RAM).
 if [ -n "$GEMINI_API_KEY" ] && [ -z "$EMBED_BACKEND" ]; then
   export EMBED_BACKEND=gemini
+  export EMBED_FALLBACK=${EMBED_FALLBACK:-lexical}
 fi
 
 exec python -m uvicorn skilltwin_rag.api:app --host 0.0.0.0 --port "${PORT:-8000}"
