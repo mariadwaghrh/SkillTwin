@@ -1,0 +1,12 @@
+# secrets
+.env
+
+# Pearson PDFs are copyrighted: download them with scripts/fetch_sources.py
+sources/*.pdf
+
+# generated at run time
+__pycache__/
+*.pyc
+data/cache/
+data/kb/index_*.npy
+data/kb/index_*.json

@@ -1,0 +1,10 @@
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2.6
+numpy>=1.26
+requests>=2.31
+pymupdf>=1.24
+torch>=2.2
+transformers>=4.44
+sentencepiece>=0.2
+sentence-transformers>=3.0

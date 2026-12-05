@@ -1,0 +1,4 @@
+.env
+__pycache__/
+*.pyc
+SKILLTWIN_BUILD_SPEC.md
