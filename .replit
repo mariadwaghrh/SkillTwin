@@ -1,0 +1,10 @@
+modules = ["python-3.11"]
+run = "bash rag/start.sh"
+
+[[ports]]
+localPort = 8000
+externalPort = 80
+
+[deployment]
+run = ["bash", "rag/start.sh"]
+deploymentTarget = "gce"
