@@ -234,7 +234,7 @@ def guard(sentences: list[dict], bundle: dict, unit: dict, log: list[dict]) -> l
             problems.append("contains a number not found in its sources")
         if nums & leaks:
             problems.append("reveals an answer the student has to work out")
-        # Like TrustMed, each claim is paired with every retrieved passage, not only the one it
+        # Each claim is paired with every retrieved passage, not only the one it
         # cites: support anywhere in the retrieved evidence counts, and so does a contradiction.
         premises = [{"tag": t, "text": p} for t, src in bundle["sources"].items()
                     for p in _passages(src["text"], src["kind"])]

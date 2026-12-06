@@ -1,4 +1,4 @@
-"""NLI cross-encoder with a dual-threshold decision rule (same design as the TrustMed guardrail).
+"""NLI cross-encoder with a dual-threshold decision rule (claim-level guardrail).
 
 For each (premise, hypothesis) pair the model gives entailment / neutral / contradiction
 confidence scores. Scores are aggregated over the candidate premises with max, then:
